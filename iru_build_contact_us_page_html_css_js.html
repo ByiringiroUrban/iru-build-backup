@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Contact Us</title>
+  <meta name="description" content="Get in touch with IRU Build: sales, support, partnerships, and press. Smart routing form, office info, live status, FAQ, and compliance." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{
+      background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),
+                  radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),
+                  linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);
+    }
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .contact-card{border:1px solid #e6ece9}
+    .contact-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.08)}
+    .map{height:300px;border-radius:1rem;border:1px solid #e6ece9;background:repeating-linear-gradient(45deg,#f3f7f5,#f3f7f5 10px,#eef5f1 10px,#eef5f1 20px)}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .chat{border:1px dashed #cfe3d2}
+    .table-sticky thead th{position:sticky;top:0;background:#fff;z-index:1}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reach">Reach us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#form">Form</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trust">Trust</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="#chat" class="btn btn-outline-success">Live chat</a>
+          <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20Contact" class="btn btn-iru">Email us</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft rounded-pill">We’re here to help</span>
+          <h1 class="display-5 fw-bolder mt-2">Contact <span class="text-gradient">IRU Build</span></h1>
+          <p class="lead text-muted">Sales questions, technical support, partnerships or press—pick the best path below. We respond quickly during business hours.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="pill">Kigali, Rwanda</span>
+            <span class="pill">Mon–Fri 09:00–18:00 CAT</span>
+            <span class="pill">Avg. first response: &lt; 1 business day</span>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-xl bg-white shadow-xl">
+            <div class="d-flex justify-content-between align-items-center mb-1"><strong>Local time (Kigali)</strong><span class="small text-muted">Status</span></div>
+            <div class="h4" id="localTime">—</div>
+            <div class="small" id="openStatus">—</div>
+            <hr>
+            <div class="small text-muted">Can’t wait? Email <a href="mailto:build@irubusinessgroup.com">build@irubusinessgroup.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- REACH US CARDS -->
+  <section id="reach" class="section pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="p-4 rounded-xl contact-card h-100">
+            <h6>Sales</h6>
+            <p class="small text-muted">Pilots, pricing, and product fit.</p>
+            <a href="#form" class="btn btn-outline-success btn-sm">Contact sales</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="p-4 rounded-xl contact-card h-100">
+            <h6>Support</h6>
+            <p class="small text-muted">Customers: issues, how‑tos, SLAs.</p>
+            <a href="#form" class="btn btn-outline-success btn-sm">Open a ticket</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="p-4 rounded-xl contact-card h-100">
+            <h6>Partnerships</h6>
+            <p class="small text-muted">Integrators, resellers, and IoT vendors.</p>
+            <a href="#form" class="btn btn-outline-success btn-sm">Become a partner</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="p-4 rounded-xl contact-card h-100">
+            <h6>Press</h6>
+            <p class="small text-muted">Media inquiries and speaking.</p>
+            <a href="#form" class="btn btn-outline-success btn-sm">Press contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-7">
+          <div class="map rounded-xl"></div>
+          <div class="small text-muted mt-2">Office: Kigali • Virtual meetings available globally</div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-light h-100">
+            <strong>Other ways to reach us</strong>
+            <ul class="small text-muted mt-2 mb-0">
+              <li>Email: <a href="mailto:build@irubusinessgroup.com">build@irubusinessgroup.com</a></li>
+              <li>Phone/WhatsApp: <a href="tel:+250000000000">+250 …</a> (placeholder)</li>
+              <li>LinkedIn • X (Twitter) • YouTube (add links)</li>
+              <li>Support portal (coming soon)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SMART CONTACT FORM -->
+  <section id="form" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Contact form</span>
+        <h2 class="fw-bold mt-2">Tell us what you need</h2>
+        <p class="text-muted">We’ll route your message to the right team and respond fast.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form id="contactForm" class="rounded-xl p-4 bg-white border">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full name</label>
+                <input class="form-control" id="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Work email</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Company</label>
+                <input class="form-control" id="company" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone (optional)</label>
+                <input class="form-control" id="phone">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Inquiry type</label>
+                <select id="type" class="form-select" required>
+                  <option value="" disabled selected>Choose…</option>
+                  <option>Sales</option>
+                  <option>Support</option>
+                  <option>Partnership</option>
+                  <option>Press</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Priority</label>
+                <select id="priority" class="form-select" required>
+                  <option>Normal</option>
+                  <option>High</option>
+                  <option>Urgent</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="How can we help?" required></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Attachments (optional)</label>
+                <input type="file" id="files" class="form-control" multiple>
+                <div class="form-text">Max 5 files, 10MB each. PDF, images, CSV.</div>
+              </div>
+              <!-- Honeypot -->
+              <div class="d-none"><input id="companyWebsite" placeholder="Do not fill"></div>
+              <div class="col-12 d-flex justify-content-between align-items-center">
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="consent" required><label for="consent" class="form-check-label small">I agree to be contacted and accept the privacy notice.</label></div>
+                <button class="btn btn-iru" type="submit">Send</button>
+              </div>
+            </div>
+          </form>
+          <div id="success" class="alert alert-success mt-3 d-none rounded-4">Thank you! Your message has been received.</div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-white border chat">
+            <h6>Live chat (demo)</h6>
+            <div class="small text-muted">Chat widget placeholder. Replace with your provider (e.g., Intercom, Crisp).</div>
+            <div class="mt-3">
+              <div class="small">Or schedule a call:</div>
+              <a href="#" class="btn btn-outline-success btn-sm disabled">Calendar embed (placeholder)</a>
+            </div>
+          </div>
+
+          <div class="rounded-xl p-3 bg-light mt-3 small">
+            <strong>Service levels</strong>
+            <table class="table table-sm mb-0">
+              <thead><tr><th>Type</th><th>First response</th><th>Target</th></tr></thead>
+              <tbody>
+                <tr><td>Sales</td><td>&lt; 1 business day</td><td>Mon–Fri</td></tr>
+                <tr><td>Support</td><td>4 business hours</td><td>Mon–Fri</td></tr>
+                <tr><td>Urgent</td><td>1 business hour</td><td>Enterprise SLA</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">FAQ</span>
+        <h2 class="fw-bold mt-2">Common questions</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="accordion" id="faqLeft">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">When are you available?</button></h2>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqLeft"><div class="accordion-body">We operate Mon–Fri, 09:00–18:00 Africa/Kigali (CAT). For Enterprise, we can add extended coverage.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">Do you offer on‑site visits?</button></h2>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqLeft"><div class="accordion-body">Yes—on request for qualified pilots and enterprise customers.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="accordion" id="faqRight">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">What data should I prepare?</button></h2>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">If you’re a developer/contractor, BoQ/drawings. For operations, asset lists and ticket history. Our team will guide you.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">How do you protect privacy?</button></h2>
+              <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">We follow privacy by design, offer data residency options, and sign DPAs for enterprise customers.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="trust" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Trust</span>
+        <h2 class="fw-bold mt-2">Security, privacy & compliance</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl bg-white h-100">
+            <h6>Encryption</h6>
+            <p class="small text-muted mb-0">TLS in transit, AES‑256 at rest. Secrets stored securely.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl bg-white h-100">
+            <h6>Access controls</h6>
+            <p class="small text-muted mb-0">RBAC, least privilege, audit logs, SSO/SAML (Enterprise).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl bg-white h-100">
+            <h6>Data residency</h6>
+            <p class="small text-muted mb-0">Options by region with private cloud/VPC for Enterprise.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl bg-white h-100">
+            <h6>Compliance</h6>
+            <p class="small text-muted mb-0">We align with leading standards and can share artifacts under NDA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Contact</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Kigali time + open/closed status
+    const tz = 'Africa/Kigali';
+    function refreshClock(){
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',weekday:'short',day:'2-digit',month:'short',timeZone:tz});
+      document.getElementById('localTime').textContent = fmt.format(now);
+      const h = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:tz}).format(now);
+      const hour = parseInt(h,10);
+      const dow = new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:tz}).format(now);
+      const open = ['Mon','Tue','Wed','Thu','Fri'].includes(dow) && hour >= 9 && hour < 18;
+      document.getElementById('openStatus').innerHTML = open ? '<span class="text-success">We\'re open</span> — replies are fast.' : '<span class="text-muted">Outside business hours</span> — we\'ll reply next business day.';
+    }
+    refreshClock(); setInterval(refreshClock, 30*1000);
+
+    // Contact form (front‑end demo only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // Honeypot check
+      if(document.getElementById('companyWebsite').value){ return alert('Spam detected.'); }
+      // Minimal validation
+      const required = ['name','email','company','type','priority','message'];
+      const ok = required.every(id=>{ const el = document.getElementById(id); const good = !!el.value; el.classList.toggle('is-invalid', !good); return good; });
+      if(!ok || !document.getElementById('consent').checked) return;
+      // Build a local payload
+      const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        company: document.getElementById('company').value,
+        phone: document.getElementById('phone').value,
+        type: document.getElementById('type').value,
+        priority: document.getElementById('priority').value,
+        message: document.getElementById('message').value,
+        when: new Date().toISOString(),
+      };
+      localStorage.setItem('iru_build_contact', JSON.stringify(payload));
+      document.getElementById('success').classList.remove('d-none');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

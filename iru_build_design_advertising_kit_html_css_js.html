@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Design & Advertising Kit</title>
+  <meta name="description" content="Brand guidelines, assets, ad templates, UTM builder, contrast checker, and exportable creatives for IRU Build." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth; background:#f6fbf8}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);} 
+    .layout{display:grid;grid-template-columns:330px 1fr;gap:18px}
+    @media(max-width:992px){.layout{grid-template-columns:1fr}}
+    .pane{background:#fff;border:1px solid #e6ece9}
+    .sidenav .nav-link{border-radius:10px;color:#344b40}
+    .sidenav .nav-link.active{background:#e9f7ef;color:var(--iru-primary);font-weight:600}
+    .swatch{height:56px;border-radius:12px;border:1px solid #e6ece9}
+    .code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;background:#f6fbf8;border:1px solid #e6ece9;border-radius:.5rem;padding:.25rem .45rem}
+    .grid{display:grid;gap:12px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .adcard{border:1px dashed #cfe3d2;border-radius:16px}
+    .tiny{font-size:.825rem}
+    .table-sm td,.table-sm th{padding:.45rem .6rem}
+    .do{border-left:4px solid #2e7d32;background:#f2fbf6}
+    .dont{border-left:4px solid #b3261e;background:#fff5f5}
+    .kbd{padding:.1rem .35rem;border:1px solid #dfe6e1;border-bottom-width:3px;border-radius:.5rem;background:#f6fbf8;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <div class="d-flex gap-2">
+        <a href="./about.html" class="btn btn-outline-success btn-sm">About</a>
+        <a href="./policies.html" class="btn btn-outline-success btn-sm">Policies</a>
+        <a href="#admaker" class="btn btn-iru btn-sm">Create Ad</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero section pb-3" id="top">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <span class="badge bg-success-subtle text-success rounded-pill">Brand & Advertising</span>
+          <h1 class="display-6 fw-bolder mt-2">IRU Build <span class="text-gradient">Design & Ad Kit</span></h1>
+          <p class="lead text-muted">Everything you need to design on‑brand: logos, colors, typography, components, ready‑to‑use ad templates, a UTM builder, contrast checker, and exportable creatives.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="kbd">Ctrl</span> + <span class="kbd">F</span> to find
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-3 rounded-xl bg-white shadow-xl">
+            <div class="d-flex justify-content-between small text-muted"><span>Version</span><span id="ver">v2025-10</span></div>
+            <div class="d-flex justify-content-between small text-muted"><span>Usage</span><span>Internal & Partners</span></div>
+            <div class="d-flex justify-content-between small text-muted"><span>Attribution</span><span>© IRU Build</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="layout">
+        <!-- Side nav -->
+        <aside class="pane rounded-xl p-3 sidenav">
+          <nav class="nav flex-column small" id="sideNav">
+            <a class="nav-link active" data-bs-toggle="tab" href="#identity">Identity</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#typography">Typography</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#components">Components</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#ads">Ad Templates</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#admaker">Ad Maker</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#utm">UTM Builder</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#checks">Contrast & QA</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#brandrules">Brand Rules</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#assets">Assets</a>
+          </nav>
+        </aside>
+
+        <!-- Panels -->
+        <main class="tab-content pane rounded-xl p-3 p-md-4">
+          <!-- Identity -->
+          <div class="tab-pane fade show active" id="identity">
+            <h5>Brand Identity</h5>
+            <p class="text-muted">Use the primary logomark on white or very light backgrounds. For dark or photo backgrounds, use the white or mono variants. Maintain clear space equal to the height of the “I”.</p>
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-md-4">
+                <div class="p-3 rounded-xl bg-white border h-100 text-center">
+                  <div class="small text-muted">Primary</div>
+                  <img alt="IRU Build logo primary" class="img-fluid" src="https://dummyimage.com/420x140/ffffff/1b5e20&text=IRU+Build"/>
+                  <a class="btn btn-outline-success btn-sm mt-2" href="#">Download PNG</a>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 rounded-xl bg-dark text-white border h-100 text-center">
+                  <div class="small text-muted">Reversed</div>
+                  <img alt="IRU Build logo reversed" class="img-fluid" src="https://dummyimage.com/420x140/0b1320/ffffff&text=IRU+Build"/>
+                  <a class="btn btn-outline-light btn-sm mt-2" href="#">Download PNG</a>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 rounded-xl bg-white border h-100 text-center">
+                  <div class="small text-muted">Monochrome</div>
+                  <img alt="IRU Build logo mono" class="img-fluid" src="https://dummyimage.com/420x140/ffffff/000000&text=IRU+Build"/>
+                  <a class="btn btn-outline-success btn-sm mt-2" href="#">Download SVG</a>
+                </div>
+              </div>
+            </div>
+            <h6>Colors</h6>
+            <div class="grid grid-4">
+              <div class="p-3 rounded-xl bg-white border">
+                <div class="swatch" style="background:#1b5e20"></div>
+                <div class="small mt-2">Primary — Deep Green<br><span class="code">#1B5E20</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border">
+                <div class="swatch" style="background:#2e7d32"></div>
+                <div class="small mt-2">Primary‑600 — Accent<br><span class="code">#2E7D32</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border">
+                <div class="swatch" style="background:#00bfa5"></div>
+                <div class="small mt-2">Teal — Accent<br><span class="code">#00BFA5</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border">
+                <div class="swatch" style="background:#0b1320"></div>
+                <div class="small mt-2">Dark — Text<br><span class="code">#0B1320</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography -->
+          <div class="tab-pane fade" id="typography">
+            <h5>Typography</h5>
+            <p class="text-muted">Inter is our primary typeface. Use 700–800 for headlines, 400–500 for body, 600 for UI labels. Set generous line height (1.35–1.5) for long text.</p>
+            <div class="p-3 rounded-xl bg-white border">
+              <h1 class="fw-extrabold">Headlines look like this</h1>
+              <p class="lead">Lead paragraph: crisper size for short intros and marketing blurbs.</p>
+              <p>Body text: sustainable cities meet practical AI. Comfortable for long reads, good contrast, and accessible sizing.</p>
+              <div class="row g-3 small mt-2">
+                <div class="col-md-4"><span class="code">font-family: Inter</span></div>
+                <div class="col-md-4"><span class="code">line-height: 1.45</span></div>
+                <div class="col-md-4"><span class="code">letter-spacing: 0</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Components -->
+          <div class="tab-pane fade" id="components">
+            <h5>Components</h5>
+            <div class="grid grid-3">
+              <div class="p-3 rounded-xl bg-white border">
+                <h6>Buttons</h6>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button class="btn btn-iru">Primary</button>
+                  <button class="btn btn-outline-success">Outline</button>
+                  <button class="btn btn-light border">Ghost</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border">
+                <h6>Cards</h6>
+                <div class="row g-2">
+                  <div class="col-6"><div class="p-3 rounded-xl border">Default card</div></div>
+                  <div class="col-6"><div class="p-3 rounded-xl border bg-light">Soft card</div></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border">
+                <h6>Badges</h6>
+                <span class="badge bg-success-subtle text-success">Success</span>
+                <span class="badge bg-warning-subtle text-warning">Notice</span>
+                <span class="badge bg-danger-subtle text-danger">Alert</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ads -->
+          <div class="tab-pane fade" id="ads">
+            <h5>Ad Templates</h5>
+            <p class="text-muted">Ready‑to‑use specs for Web, Social, and OOH. Customize in the Ad Maker and export PNGs.</p>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="p-3 adcard">
+                  <strong>Web Banners</strong>
+                  <table class="table table-sm table-borderless mb-0 tiny">
+                    <tr><td>Leaderboard</td><td>728 × 90</td></tr>
+                    <tr><td>Medium Rect.</td><td>300 × 250</td></tr>
+                    <tr><td>Half Page</td><td>300 × 600</td></tr>
+                  </table>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 adcard">
+                  <strong>Social</strong>
+                  <table class="table table-sm table-borderless mb-0 tiny">
+                    <tr><td>Square</td><td>1080 × 1080</td></tr>
+                    <tr><td>Portrait</td><td>1080 × 1350</td></tr>
+                    <tr><td>Story/Reel</td><td>1080 × 1920</td></tr>
+                  </table>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 adcard">
+                  <strong>OOH / Print</strong>
+                  <table class="table table-sm table-borderless mb-0 tiny">
+                    <tr><td>A4</td><td>2480 × 3508</td></tr>
+                    <tr><td>A3</td><td>3508 × 4961</td></tr>
+                    <tr><td>Billboard</td><td>12000 × 4000</td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="alert do rounded-4 mt-3 tiny">Do: keep headlines ≤ 7 words; use brand colors; ensure 4.5:1 contrast; include a clear CTA.</div>
+            <div class="alert dont rounded-4 tiny mt-2">Don’t: distort the logo; place text over busy photos; crowd the layout; exceed 20% text on social images.</div>
+          </div>
+
+          <!-- Ad Maker -->
+          <div class="tab-pane fade" id="admaker">
+            <div class="d-flex align-items-center justify-content-between">
+              <h5>Ad Maker — Export PNG</h5>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="btnClearAd">Clear</button>
+                <button class="btn btn-iru btn-sm" id="btnExport">Export PNG</button>
+              </div>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-lg-5">
+                <div class="p-3 rounded-xl bg-light">
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <label class="form-label tiny">Preset</label>
+                      <select id="preset" class="form-select form-select-sm">
+                        <option value="1080x1080">Square 1080×1080</option>
+                        <option value="1080x1350">Portrait 1080×1350</option>
+                        <option value="1080x1920">Story 1080×1920</option>
+                        <option value="728x90">Leaderboard 728×90</option>
+                        <option value="300x250">Rect 300×250</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label tiny">Brand color</label>
+                      <input id="brandColor" class="form-control form-control-sm" value="#1b5e20">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label tiny">Headline</label>
+                      <input id="headline" class="form-control form-control-sm" placeholder="Designing Tomorrow’s Spaces.">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label tiny">Subhead</label>
+                      <input id="subhead" class="form-control form-control-sm" placeholder="AI for construction planning, property ops & green homes.">
+                    </div>
+                    <div class="col-8">
+                      <label class="form-label tiny">CTA</label>
+                      <input id="cta" class="form-control form-control-sm" value="Request a Pilot">
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label tiny">CTA URL</label>
+                      <input id="ctaUrl" class="form-control form-control-sm" value="irubuild.com/pilot">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label tiny">BG Gradient (start)</label>
+                      <input id="bg1" type="color" class="form-control form-control-color" value="#e9f7ef">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label tiny">BG Gradient (end)</label>
+                      <input id="bg2" type="color" class="form-control form-control-color" value="#ffffff">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label tiny">Logo text</label>
+                      <input id="logoTxt" class="form-control form-control-sm" value="IRU Build">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="p-2 rounded-xl bg-white border">
+                  <canvas id="adCanvas" width="1080" height="1080" style="width:100%;height:auto"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UTM Builder -->
+          <div class="tab-pane fade" id="utm">
+            <h5>UTM Builder</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <label class="form-label tiny">Base URL</label>
+                  <input id="utmBase" class="form-control" value="https://irubuild.com/">
+                  <div class="row g-2 mt-1">
+                    <div class="col-md-6"><label class="form-label tiny">Source</label><input id="utmSource" class="form-control" placeholder="linkedin"></div>
+                    <div class="col-md-6"><label class="form-label tiny">Medium</label><input id="utmMedium" class="form-control" placeholder="cpc"></div>
+                    <div class="col-md-6"><label class="form-label tiny">Campaign</label><input id="utmCampaign" class="form-control" placeholder="launch_oct"></div>
+                    <div class="col-md-6"><label class="form-label tiny">Content</label><input id="utmContent" class="form-control" placeholder="ad1_green"></div>
+                  </div>
+                  <button class="btn btn-iru btn-sm mt-2" id="utmBuild">Build URL</button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-white border h-100">
+                  <div class="small text-muted">Result</div>
+                  <div id="utmResult" class="code">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contrast & QA -->
+          <div class="tab-pane fade" id="checks">
+            <h5>Contrast & QA</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <div class="row g-2 align-items-end">
+                    <div class="col-6"><label class="form-label tiny">Text color</label><input id="cText" type="color" class="form-control form-control-color" value="#0b1320"></div>
+                    <div class="col-6"><label class="form-label tiny">BG color</label><input id="cBg" type="color" class="form-control form-control-color" value="#ffffff"></div>
+                  </div>
+                  <div class="mt-2 tiny">Contrast ratio: <span id="ratio">—</span> (target ≥ 4.5:1 for body, 3:1 for large text)</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-white border">
+                  <div class="small text-muted">Preview</div>
+                  <div id="previewText" class="p-3 rounded" style="background:#fff;color:#0b1320">Designing Tomorrow’s Spaces.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Rules -->
+          <div class="tab-pane fade" id="brandrules">
+            <h5>Brand Rules & Legal</h5>
+            <ul class="small text-muted">
+              <li>Keep logo clear space; minimum display width 120px digital.</li>
+              <li>Do not alter colors or proportions; do not place over low‑contrast imagery.</li>
+              <li>Use provided templates for co‑branding; request approval for partner lockups.</li>
+              <li>Advertising must follow local laws and platform policies; substantiation required for claims.</li>
+              <li>Include privacy‑friendly tracking (no PII) and link to <a href="./policies.html#privacy">Privacy Policy</a>.</li>
+            </ul>
+          </div>
+
+          <!-- Assets -->
+          <div class="tab-pane fade" id="assets">
+            <h5>Assets</h5>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="p-3 rounded-xl bg-white border"><strong>Logo Pack</strong><div class="tiny text-muted">PNG + SVG + Mono</div><a class="btn btn-outline-success btn-sm mt-2" href="#">Download (ZIP)</a></div></div>
+              <div class="col-md-6"><div class="p-3 rounded-xl bg-white border"><strong>Brand Guide</strong><div class="tiny text-muted">Colors, typography, usage rules</div><a class="btn btn-outline-success btn-sm mt-2" href="#">Download (PDF)</a></div></div>
+              <div class="col-md-6"><div class="p-3 rounded-xl bg-white border"><strong>Ad Templates</strong><div class="tiny text-muted">Web + Social + Print</div><a class="btn btn-outline-success btn-sm mt-2" href="#">Download (FIG/PSD)</a></div></div>
+              <div class="col-md-6"><div class="p-3 rounded-xl bg-white border"><strong>Press Photos</strong><div class="tiny text-muted">Team & product imagery</div><a class="btn btn-outline-success btn-sm mt-2" href="#">Download (ZIP)</a></div></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4 mt-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Design Kit</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const $ = (q)=>document.querySelector(q);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Ad Maker Canvas ----------
+    const canvas = document.getElementById('adCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function parsePreset(v){ const [w,h]=v.split('x').map(Number); return {w,h}; }
+
+    function drawAd(){
+      const {w,h} = parsePreset(document.getElementById('preset').value);
+      if(canvas.width!==w||canvas.height!==h){ canvas.width=w; canvas.height=h; }
+      const bg1 = document.getElementById('bg1').value; const bg2=document.getElementById('bg2').value;
+      const headline = document.getElementById('headline').value || 'Designing Tomorrow\'s Spaces.';
+      const subhead = document.getElementById('subhead').value || 'AI for construction planning, property ops & green homes.';
+      const cta = document.getElementById('cta').value || 'Request a Pilot';
+      const logoTxt = document.getElementById('logoTxt').value || 'IRU Build';
+      const brand = document.getElementById('brandColor').value || '#1b5e20';
+
+      // background gradient
+      const g = ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0, bg1); g.addColorStop(1, bg2);
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+
+      // abstract circles
+      ctx.globalAlpha = .12; ctx.fillStyle = brand;
+      ctx.beginPath(); ctx.arc(w*0.85, h*0.15, Math.min(w,h)*0.25, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w*0.1, h*0.9, Math.min(w,h)*0.35, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // logo
+      ctx.fillStyle = brand; ctx.font = Math.round(w*0.05)+'px Inter, Arial'; ctx.textBaseline='top';
+      ctx.fillText(logoTxt, Math.round(w*0.06), Math.round(h*0.06));
+
+      // headline
+      ctx.fillStyle = '#0b1320'; ctx.font = 'bold '+Math.round(w*0.075)+'px Inter, Arial';
+      wrapText(headline, Math.round(w*0.06), Math.round(h*0.18), Math.round(w*0.88), Math.round(w*0.085));
+
+      // subhead
+      ctx.fillStyle = '#344b40'; ctx.font = Math.round(w*0.035)+'px Inter, Arial';
+      wrapText(subhead, Math.round(w*0.06), Math.round(h*0.42), Math.round(w*0.86), Math.round(w*0.045));
+
+      // CTA pill
+      const pillX = Math.round(w*0.06), pillY = Math.round(h*0.65);
+      const paddingX = Math.round(w*0.02), paddingY = Math.round(h*0.012);
+      ctx.font = '600 '+Math.round(w*0.035)+'px Inter, Arial';
+      const textW = ctx.measureText(cta).width; const pillW = textW + paddingX*2; const pillH = Math.round(h*0.07);
+      roundRect(ctx, pillX, pillY, pillW, pillH, Math.round(pillH/2), brand, true);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(cta, pillX+paddingX, pillY+Math.round((pillH - w*0.035)/2));
+
+      // URL note
+      ctx.fillStyle = '#6c757d'; ctx.font = Math.round(w*0.026)+'px Inter, Arial';
+      ctx.fillText(document.getElementById('ctaUrl').value || 'irubuild.com/pilot', pillX, h - Math.round(w*0.04));
+    }
+
+    function wrapText(text, x, y, maxWidth, lineHeight){
+      const words = text.split(' '); let line=''; let yy=y;
+      for(let n=0;n<words.length;n++){
+        const test = line + words[n] + ' ';
+        const testWidth = ctx.measureText(test).width;
+        if(testWidth > maxWidth && n>0){ ctx.fillText(line, x, yy); line = words[n] + ' '; yy += lineHeight; }
+        else{ line = test; }
+      }
+      ctx.fillText(line, x, yy);
+    }
+    function roundRect(ctx, x, y, w, h, r, color, fill){
+      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+      ctx.strokeStyle = color; ctx.fillStyle = color; if(fill) ctx.fill(); else ctx.stroke();
+    }
+
+    ['preset','bg1','bg2','headline','subhead','cta','ctaUrl','logoTxt','brandColor'].forEach(id=> document.getElementById(id).addEventListener('input', drawAd));
+    document.getElementById('btnClearAd').addEventListener('click', ()=>{['headline','subhead','cta'].forEach(id=>document.getElementById(id).value=''); drawAd();});
+    document.getElementById('btnExport').addEventListener('click', ()=>{
+      const link = document.createElement('a'); link.download = 'iru-build-ad.png'; link.href = canvas.toDataURL('image/png'); link.click();
+    });
+    drawAd();
+
+    // ---------- UTM Builder ----------
+    function buildUTM(){
+      const base = document.getElementById('utmBase').value.trim().replace(/[#?]$/,'');
+      const params = new URLSearchParams();
+      const add=(k,id)=>{ const v=document.getElementById(id).value.trim(); if(v) params.set('utm_'+k, v); };
+      add('source','utmSource'); add('medium','utmMedium'); add('campaign','utmCampaign'); add('content','utmContent');
+      const sep = base.includes('?') ? '&' : '?';
+      const out = base + (params.toString()? sep+params.toString() : '');
+      document.getElementById('utmResult').textContent = out || '—';
+    }
+    document.getElementById('utmBuild').addEventListener('click', buildUTM);
+
+    // ---------- Contrast Checker ----------
+    function hexToRgb(h){ const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h); return m?{r:parseInt(m[1],16),g:parseInt(m[2],16),b:parseInt(m[3],16)}:null; }
+    function luminance({r,g,b}){ const a=[r,g,b].map(v=>{ v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
+    function contrastRatio(c1,c2){ const L1=luminance(c1), L2=luminance(c2); const hi=Math.max(L1,L2), lo=Math.min(L1,L2); return ((hi+0.05)/(lo+0.05)).toFixed(2); }
+    function updateContrast(){
+      const t = hexToRgb(document.getElementById('cText').value); const b = hexToRgb(document.getElementById('cBg').value);
+      const r = contrastRatio(t,b); document.getElementById('ratio').textContent = r+':1';
+      const preview = document.getElementById('previewText'); preview.style.color = document.getElementById('cText').value; preview.style.background = document.getElementById('cBg').value;
+    }
+    ['cText','cBg'].forEach(id=> document.getElementById(id).addEventListener('input', updateContrast));
+    updateContrast();
+  </script>
+</body>
+</html>

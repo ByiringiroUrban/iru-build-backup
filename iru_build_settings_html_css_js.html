@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Settings</title>
+  <meta name="description" content="Account, organization, security, notifications, billing, API, integrations, data export, and accessibility settings for IRU Build." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth; background:#f6fbf8}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);} 
+    .layout{display:grid;grid-template-columns:300px 1fr;gap:18px}
+    @media(max-width:992px){.layout{grid-template-columns:1fr}}
+    .pane{background:#fff;border:1px solid #e6ece9}
+    .sidenav .nav-link{border-radius:10px;color:#344b40}
+    .sidenav .nav-link.active{background:#e9f7ef;color:var(--iru-primary);font-weight:600}
+    .section-title{display:flex;justify-content:space-between;align-items:center}
+    .avatar{width:72px;height:72px;border-radius:999px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+    .kbd{padding:.1rem .35rem;border:1px solid #dfe6e1;border-bottom-width:3px;border-radius:.5rem;background:#f6fbf8;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+    .mini{height:8px;border-radius:6px;background:#ecf7f4}
+    .mini > div{height:100%;border-radius:6px;background:var(--iru-primary)}
+    .code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;background:#f6fbf8;border:1px solid #e6ece9;border-radius:.5rem;padding:.25rem .45rem}
+    .danger{border:1px solid #f1d6d6;background:#fff8f8}
+    .table-sm td,.table-sm th{padding:.45rem .6rem}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <div class="d-flex align-items-center gap-2">
+        <a href="./contact.html" class="btn btn-outline-success btn-sm">Contact</a>
+        <button id="themeToggle" class="btn btn-outline-secondary btn-sm">Toggle theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge bg-success-subtle text-success rounded-pill">Settings</span>
+          <h1 class="display-6 fw-bolder mt-2">Account & Organization <span class="text-gradient">Settings</span></h1>
+          <p class="lead text-muted">Manage your profile, security, notifications, billing, API keys, integrations, and data privacy—all in one place.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="kbd">Ctrl</span> + <span class="kbd">K</span> to quick‑search
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-3 rounded-xl bg-white shadow-xl d-flex align-items-center gap-3">
+            <img id="avatar" class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=1200&auto=format&fit=crop" alt="Avatar">
+            <div class="small">
+              <div class="fw-semibold" id="uName">Demo User</div>
+              <div class="text-muted" id="uEmail">demo@iru.build</div>
+              <div class="mini mt-2" title="Profile completeness"><div id="comp" style="width:70%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="layout">
+        <!-- Side nav -->
+        <aside class="pane rounded-xl p-3 sidenav">
+          <nav class="nav flex-column small" id="sideNav">
+            <a class="nav-link active" data-bs-toggle="tab" href="#account">Account</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#security">Security</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#notifications">Notifications</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#org">Organization</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#team">Team</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#billing">Billing</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#api">API & Webhooks</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#integrations">Integrations</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#privacy">Data & Privacy</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#accessibility">Accessibility</a>
+            <a class="nav-link" data-bs-toggle="tab" href="#audit">Audit log</a>
+          </nav>
+          <hr>
+          <div class="small text-muted">Local time: <span id="localTime">—</span> (Africa/Kigali)</div>
+        </aside>
+
+        <!-- Panels -->
+        <main class="tab-content pane rounded-xl p-3 p-md-4">
+          <!-- Account -->
+          <div class="tab-pane fade show active" id="account">
+            <div class="section-title"><h5>Profile</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveAccount">Save</button></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full name</label>
+                <input id="name" class="form-control" value="Demo User">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Work email</label>
+                <input id="email" type="email" class="form-control" value="demo@iru.build">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Job title</label>
+                <input id="title" class="form-control" placeholder="Facilities Manager">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input id="phone" class="form-control" placeholder="+250 ...">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Timezone</label>
+                <select id="tz" class="form-select">
+                  <option>Africa/Kigali</option>
+                  <option>Africa/Nairobi</option>
+                  <option>Europe/London</option>
+                  <option>America/New_York</option>
+                  <option>Asia/Dubai</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Language</label>
+                <select id="lang" class="form-select">
+                  <option>English</option>
+                  <option>French</option>
+                  <option>Kinyarwanda</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Avatar</label>
+                <input id="avatarInput" type="file" class="form-control" accept="image/*">
+                <div class="form-text">PNG/JPG, up to 2MB. (Demo saves preview locally)</div>
+              </div>
+            </div>
+            <hr>
+            <h6>Preferences</h6>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="prefDark">
+                  <label class="form-check-label" for="prefDark">Dark mode</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="prefHints" checked>
+                  <label class="form-check-label" for="prefHints">Show tips & hints</label>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="prefBeta">
+                  <label class="form-check-label" for="prefBeta">Join beta features</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="tab-pane fade" id="security">
+            <div class="section-title"><h5>Security</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveSecurity">Save</button></div>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>Password</h6>
+                  <div class="row g-2">
+                    <div class="col-12"><input id="curPw" type="password" class="form-control" placeholder="Current password"></div>
+                    <div class="col-6"><input id="newPw" type="password" class="form-control" placeholder="New password (min 8)"></div>
+                    <div class="col-6"><input id="newPw2" type="password" class="form-control" placeholder="Confirm new password"></div>
+                  </div>
+                  <div class="small text-muted mt-2">Use 8+ chars with upper/lower, number, and symbol.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" id="btnChangePw">Update password</button>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>Two‑factor authentication (2FA)</h6>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="twoFA">
+                    <label class="form-check-label" for="twoFA">Enable 2FA (TOTP/SMS/Email)</label>
+                  </div>
+                  <div class="small text-muted mt-2">Recovery codes will be generated when enabled.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" id="btnViewCodes">View recovery codes</button>
+                </div>
+              </div>
+              <div class="col-12">
+                <h6>Sessions & devices</h6>
+                <div class="table-responsive small">
+                  <table class="table table-sm table-bordered mb-0" id="tblSessions">
+                    <thead><tr><th>Device</th><th>IP</th><th>Location</th><th>Last active</th><th></th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="tab-pane fade" id="notifications">
+            <div class="section-title"><h5>Notifications</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveNotif">Save</button></div>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>Email</h6>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nUpdates" checked><label class="form-check-label" for="nUpdates">Product updates</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nTickets" checked><label class="form-check-label" for="nTickets">Ticket activity</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nBilling" checked><label class="form-check-label" for="nBilling">Billing & invoices</label></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>SMS & Push</h6>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nIncidents"><label class="form-check-label" for="nIncidents">Critical incidents (SMS)</label></div>
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nReminders"><label class="form-check-label" for="nReminders">Reminders (Push)</label></div>
+                  <div class="mt-2 small text-muted">Add your phone in Account → Profile to enable SMS.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organization -->
+          <div class="tab-pane fade" id="org">
+            <div class="section-title"><h5>Organization</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveOrg">Save</button></div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Organization name</label><input id="orgName" class="form-control" value="IRU Build"></div>
+              <div class="col-md-6"><label class="form-label">Primary domain</label><input id="orgDomain" class="form-control" placeholder="example.com"></div>
+              <div class="col-md-6"><label class="form-label">Region</label><select id="orgRegion" class="form-select"><option>Africa</option><option>Europe</option><option>Middle East</option><option>Americas</option></select></div>
+              <div class="col-md-6"><label class="form-label">Data residency</label><select id="orgResidency" class="form-select"><option>Auto</option><option>EU</option><option>MEA</option><option>US</option></select></div>
+              <div class="col-12">
+                <label class="form-label">Brand color (hex)</label>
+                <div class="input-group"><span class="input-group-text">#</span><input id="brandColor" class="form-control" placeholder="1b5e20"></div>
+                <div class="form-text">Used across email + dashboards (demo only).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team -->
+          <div class="tab-pane fade" id="team">
+            <div class="section-title"><h5>Team & roles</h5><button class="btn btn-outline-secondary btn-sm" id="btnInvite">Invite</button></div>
+            <div class="table-responsive small">
+              <table class="table table-sm table-bordered mb-2" id="tblTeam">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-xl bg-light">
+              <div class="row g-2">
+                <div class="col-md-4"><input id="invName" class="form-control" placeholder="Full name"></div>
+                <div class="col-md-4"><input id="invEmail" type="email" class="form-control" placeholder="name@company.com"></div>
+                <div class="col-md-3"><select id="invRole" class="form-select">
+                  <option>Admin</option><option>Manager</option><option>Member</option><option>Viewer</option></select></div>
+                <div class="col-md-1 d-grid"><button class="btn btn-iru" id="invSend">Send</button></div>
+              </div>
+              <div id="invMsg" class="small text-muted mt-2"></div>
+            </div>
+          </div>
+
+          <!-- Billing -->
+          <div class="tab-pane fade" id="billing">
+            <div class="section-title"><h5>Billing</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveBilling">Save</button></div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Billing contact</label><input id="billName" class="form-control" placeholder="Name"></div>
+              <div class="col-md-6"><label class="form-label">Billing email</label><input id="billEmail" type="email" class="form-control" placeholder="billing@company.com"></div>
+              <div class="col-md-8"><label class="form-label">Address</label><input id="billAddr" class="form-control" placeholder="Street, City"></div>
+              <div class="col-md-4"><label class="form-label">Tax/VAT ID</label><input id="billVat" class="form-control" placeholder="Optional"></div>
+            </div>
+            <hr>
+            <h6>Invoices</h6>
+            <div class="table-responsive small">
+              <table class="table table-sm table-bordered mb-0" id="tblInvoices">
+                <thead><tr><th>Date</th><th>#</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- API & Webhooks -->
+          <div class="tab-pane fade" id="api">
+            <div class="section-title"><h5>API & Webhooks</h5><div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="btnCopyKey">Copy key</button><button class="btn btn-outline-danger btn-sm" id="btnRotateKey">Rotate</button></div></div>
+            <div class="p-3 rounded-xl bg-light">
+              <div>Current API key: <span class="code" id="apiKey">iru_live_************</span></div>
+              <div class="small text-muted mt-1">Treat your key like a password. Rotate if exposed.</div>
+            </div>
+            <div class="row g-3 mt-3">
+              <div class="col-md-8">
+                <label class="form-label">Webhook URL</label>
+                <input id="whUrl" class="form-control" placeholder="https://example.com/webhooks/iru">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Secret</label>
+                <input id="whSecret" class="form-control" value="whsec_demo_abc123">
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button class="btn btn-outline-success btn-sm" id="btnTestWebhook">Send test event</button>
+                <div id="whMsg" class="small text-muted"></div>
+              </div>
+            </div>
+            <div class="mt-3 small text-muted">Docs: Events include ticket.created, device.alert, invoice.paid, etc.</div>
+          </div>
+
+          <!-- Integrations -->
+          <div class="tab-pane fade" id="integrations">
+            <div class="section-title"><h5>Integrations</h5><button class="btn btn-outline-secondary btn-sm" id="btnRefreshInt">Refresh</button></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light h-100">
+                  <h6>IoT Platform</h6>
+                  <div class="small text-muted">Connect your sensors & meters.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" disabled>Connect (placeholder)</button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light h-100">
+                  <h6>Helpdesk</h6>
+                  <div class="small text-muted">Sync tickets & SLAs.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" disabled>Connect (placeholder)</button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light h-100">
+                  <h6>Identity (SSO/SAML)</h6>
+                  <div class="small text-muted">Enterprise SSO configuration.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" disabled>Configure (placeholder)</button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 rounded-xl bg-light h-100">
+                  <h6>Payments</h6>
+                  <div class="small text-muted">Manage subscriptions & invoices.</div>
+                  <button class="btn btn-outline-success btn-sm mt-2" disabled>Open portal (placeholder)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data & Privacy -->
+          <div class="tab-pane fade" id="privacy">
+            <div class="section-title"><h5>Data & Privacy</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveData">Save</button></div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>Data export</h6>
+                  <div class="small text-muted">Download your account data (JSON).</div>
+                  <button class="btn btn-outline-success btn-sm" id="btnExportData">Export JSON</button>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="p-3 rounded-xl danger">
+                  <h6>Danger zone</h6>
+                  <div class="small text-muted">Delete account and data. This is irreversible.</div>
+                  <button class="btn btn-outline-danger btn-sm" id="btnDelete">Delete account</button>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-xl bg-light">
+                  <h6>Privacy toggles</h6>
+                  <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="anonymize" checked><label class="form-check-label" for="anonymize">Anonymize analytics</label></div>
+                  <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="personalized"><label class="form-check-label" for="personalized">Personalized recommendations</label></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessibility -->
+          <div class="tab-pane fade" id="accessibility">
+            <div class="section-title"><h5>Accessibility</h5><button class="btn btn-outline-secondary btn-sm" id="btnSaveA11y">Save</button></div>
+            <div class="row g-3">
+              <div class="col-md-4"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="a11yKeyboard" checked><label class="form-check-label" for="a11yKeyboard">Keyboard hints</label></div></div>
+              <div class="col-md-4"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="a11yContrast"><label class="form-check-label" for="a11yContrast">High contrast</label></div></div>
+              <div class="col-md-4"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="a11yReduceMotion"><label class="form-check-label" for="a11yReduceMotion">Reduce motion</label></div></div>
+              <div class="col-md-6"><label class="form-label">Font size</label><input id="a11yFont" type="range" class="form-range" min="90" max="120" value="100"></div>
+              <div class="col-md-6"><label class="form-label">Line height</label><input id="a11yLine" type="range" class="form-range" min="110" max="160" value="130"></div>
+            </div>
+          </div>
+
+          <!-- Audit log -->
+          <div class="tab-pane fade" id="audit">
+            <div class="section-title"><h5>Audit log</h5><button class="btn btn-outline-secondary btn-sm" id="btnRefreshAudit">Refresh</button></div>
+            <div class="table-responsive small">
+              <table class="table table-sm table-bordered mb-0" id="tblAudit">
+                <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Object</th><th>IP</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer bg-black text-white-50 py-4 mt-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Settings</div>
+      <a href="./policies.html" class="link-light">Policies</a>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal fade" id="recoveryModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-xl">
+        <div class="modal-header"><h6 class="modal-title">Recovery codes</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="codes" class="small"></div>
+          <div class="small text-muted mt-2">Store these codes safely. Each can be used once.</div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Saved.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Utilities ----------
+    const $ = (q)=>document.querySelector(q);
+    const toast = new bootstrap.Toast(document.getElementById('toast'));
+    const showToast = (msg, ok=true)=>{ const el=$('#toast'); el.classList.toggle('text-bg-success', ok); el.classList.toggle('text-bg-danger', !ok); $('#toastBody').textContent=msg; toast.show(); };
+    const save = (k,v)=>localStorage.setItem(k, JSON.stringify(v));
+    const load = (k,d=null)=>{ try{ const v = JSON.parse(localStorage.getItem(k)||'null'); return v===null?d:v; }catch{return d;} };
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Local time
+    function refreshClock(){ const now=new Date(); const tz='Africa/Kigali'; const fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',weekday:'short',day:'2-digit',month:'short', timeZone:tz}); $('#localTime').textContent = fmt.format(now); }
+    refreshClock(); setInterval(refreshClock, 30*1000);
+
+    // Theme toggle (demo)
+    $('#themeToggle').addEventListener('click', ()=>{ document.body.classList.toggle('bg-dark'); document.body.classList.toggle('text-white'); });
+
+    // Seed demo data
+    const DEMO_SESS = [
+      {device:'Chrome on Mac', ip:'102.133.10.12', loc:'Kigali, RW', last:'Now', current:true},
+      {device:'Android App', ip:'102.133.12.19', loc:'Musanze, RW', last:'2d ago'},
+    ];
+    const DEMO_TEAM = [
+      {name:'Demo User', email:'demo@iru.build', role:'Admin', status:'Active'},
+      {name:'Alex Manager', email:'alex@estate.co', role:'Manager', status:'Invited'},
+    ];
+    const DEMO_INVOICES = [
+      {date:'2025-09-01', id:'INV-1008', amount:'Rwf 1,800,000', status:'Paid'},
+      {date:'2025-08-01', id:'INV-1007', amount:'Rwf 1,800,000', status:'Paid'},
+      {date:'2025-07-01', id:'INV-1006', amount:'Rwf 1,800,000', status:'Paid'},
+    ];
+    const DEMO_AUDIT = [
+      {t:'2025-10-05 10:02', user:'demo@iru.build', act:'login.success', obj:'session', ip:'102.133.10.12'},
+      {t:'2025-10-04 16:41', user:'alex@estate.co', act:'team.invite', obj:'member', ip:'102.133.12.19'},
+      {t:'2025-10-03 09:15', user:'demo@iru.build', act:'api.rotate', obj:'key', ip:'102.133.10.12'},
+    ];
+
+    // Populate tables
+    function renderSessions(){ const tb=$('#tblSessions tbody'); tb.innerHTML=''; (load('iru_sessions', DEMO_SESS)).forEach((s,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML = `<td>${s.device}${s.current?' <span class="badge bg-success-subtle text-success">Current</span>':''}</td><td>${s.ip}</td><td>${s.loc}</td><td>${s.last}</td><td class='text-end'>${s.current?'':'<button class="btn btn-sm btn-outline-danger" data-i="'+i+'">Revoke</button>'}</td>`;
+      tb.appendChild(tr);
+    });
+    }
+    function renderTeam(){ const tb=$('#tblTeam tbody'); tb.innerHTML=''; (load('iru_team', DEMO_TEAM)).forEach((m,i)=>{
+      const tr=document.createElement('tr'); tr.innerHTML=`<td>${m.name}</td><td>${m.email}</td><td><select class='form-select form-select-sm' data-i='${i}'>${['Admin','Manager','Member','Viewer'].map(r=>`<option ${r===m.role?'selected':''}>${r}</option>`).join('')}</select></td><td>${m.status}</td><td class='text-end'><button class='btn btn-sm btn-outline-danger' data-del='${i}'>Remove</button></td>`; tb.appendChild(tr);
+    }); }
+    function renderInvoices(){ const tb=$('#tblInvoices tbody'); tb.innerHTML=''; (load('iru_invoices', DEMO_INVOICES)).forEach(inv=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${inv.date}</td><td>${inv.id}</td><td>${inv.amount}</td><td>${inv.status}</td><td class='text-end'><a class='btn btn-sm btn-outline-secondary' href='#'>Download PDF</a></td>`; tb.appendChild(tr); }); }
+    function renderAudit(){ const tb=$('#tblAudit tbody'); tb.innerHTML=''; (load('iru_audit', DEMO_AUDIT)).forEach(e=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${e.t}</td><td>${e.user}</td><td>${e.act}</td><td>${e.obj}</td><td>${e.ip}</td>`; tb.appendChild(tr); }); }
+
+    renderSessions(); renderTeam(); renderInvoices(); renderAudit();
+
+    // Account save
+    $('#btnSaveAccount').addEventListener('click', ()=>{
+      const prof = { name:$('#name').value, email:$('#email').value, title:$('#title').value, phone:$('#phone').value, tz:$('#tz').value, lang:$('#lang').value, pref:{dark:$('#prefDark').checked, hints:$('#prefHints').checked, beta:$('#prefBeta').checked} };
+      save('iru_profile', prof); $('#uName').textContent=prof.name||'—'; $('#uEmail').textContent=prof.email||'—'; showToast('Account saved');
+      if(prof.pref.dark) document.body.classList.add('bg-dark','text-white'); else document.body.classList.remove('bg-dark','text-white');
+    });
+
+    // Avatar preview
+    $('#avatarInput').addEventListener('change', (e)=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload = ()=>{ $('#avatar').src=r.result; save('iru_avatar', r.result); showToast('Avatar updated'); }; r.readAsDataURL(f); });
+    (function loadAvatar(){ const v=load('iru_avatar'); if(v) $('#avatar').src=v; })();
+
+    // Security
+    $('#btnChangePw').addEventListener('click', ()=>{ const a=$('#newPw').value, b=$('#newPw2').value; if(!a || a.length<8 || a!==b) return showToast('Password requirements not met.', false); showToast('Password updated'); $('#curPw').value=$('#newPw').value=$('#newPw2').value=''; });
+
+    $('#btnViewCodes').addEventListener('click', ()=>{ const codes = (load('iru_recovery') || Array.from({length:8},()=>Math.random().toString(36).slice(2,8).toUpperCase())); save('iru_recovery', codes); $('#codes').innerHTML = `<div class='row row-cols-2 g-2'>${codes.map(c=>`<div class='col'><div class='p-2 rounded border text-center'>${c}</div></div>`).join('')}</div>`; new bootstrap.Modal('#recoveryModal').show(); });
+
+    $('#twoFA').addEventListener('change', (e)=>{ save('iru_2fa', e.target.checked); showToast(e.target.checked?'2FA enabled':'2FA disabled'); });
+
+    // Session revoke
+    $('#tblSessions').addEventListener('click', (e)=>{ const i=e.target.getAttribute('data-i'); if(i){ const arr=load('iru_sessions', DEMO_SESS); arr.splice(+i,1); save('iru_sessions', arr); renderSessions(); showToast('Session revoked'); } });
+
+    // Notifications
+    $('#btnSaveNotif').addEventListener('click', ()=>{ const prefs = { updates:$('#nUpdates').checked, tickets:$('#nTickets').checked, billing:$('#nBilling').checked, incidents:$('#nIncidents').checked, reminders:$('#nReminders').checked }; save('iru_notif', prefs); showToast('Notification preferences saved'); });
+
+    // Organization
+    $('#btnSaveOrg').addEventListener('click', ()=>{ const org = { name:$('#orgName').value, domain:$('#orgDomain').value, region:$('#orgRegion').value, residency:$('#orgResidency').value, brand:$('#brandColor').value }; save('iru_org', org); showToast('Organization saved'); });
+
+    // Team role change / invite
+    $('#tblTeam').addEventListener('change', (e)=>{ if(e.target.tagName==='SELECT'){ const i=+e.target.getAttribute('data-i'); const arr=load('iru_team', DEMO_TEAM); arr[i].role=e.target.value; save('iru_team', arr); showToast('Role updated'); } });
+    $('#tblTeam').addEventListener('click', (e)=>{ const i=e.target.getAttribute('data-del'); if(i){ const arr=load('iru_team', DEMO_TEAM); arr.splice(+i,1); save('iru_team', arr); renderTeam(); showToast('Member removed'); } });
+    $('#invSend').addEventListener('click', ()=>{ const name=$('#invName').value.trim(), email=$('#invEmail').value.trim(), role=$('#invRole').value; if(!/.+@.+\..+/.test(email)) return showToast('Enter a valid email', false); const arr=load('iru_team', DEMO_TEAM); arr.push({name,email,role,status:'Invited'}); save('iru_team', arr); renderTeam(); $('#invMsg').textContent='Invitation sent (demo).'; $('#invName').value=$('#invEmail').value=''; });
+
+    // Billing
+    $('#btnSaveBilling').addEventListener('click', ()=>{ const b={name:$('#billName').value,email:$('#billEmail').value,addr:$('#billAddr').value,vat:$('#billVat').value}; save('iru_billing', b); showToast('Billing profile saved'); });
+
+    // API & Webhooks
+    function makeKey(){ return 'iru_live_' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2,6); }
+    function getKeyMasked(){ const k = load('iru_api_key', makeKey()); save('iru_api_key', k); return k.slice(0,10) + '************'; }
+    function getKey(){ const k=load('iru_api_key'); if(!k){ const n=makeKey(); save('iru_api_key', n); return n;} return k; }
+    $('#apiKey').textContent = getKeyMasked();
+    $('#btnCopyKey').addEventListener('click', ()=>{ navigator.clipboard.writeText(getKey()).then(()=>showToast('API key copied')); });
+    $('#btnRotateKey').addEventListener('click', ()=>{ const n=makeKey(); save('iru_api_key', n); $('#apiKey').textContent = getKeyMasked(); showToast('API key rotated'); });
+
+    $('#btnTestWebhook').addEventListener('click', ()=>{ const url=$('#whUrl').value.trim(); if(!url){ $('#whMsg').textContent='Enter a URL'; return; } $('#whMsg').textContent='Sent test event (demo)'; });
+
+    // Data & Privacy
+    $('#btnExportData').addEventListener('click', ()=>{ const data={ profile:load('iru_profile',{}), org:load('iru_org',{}), notif:load('iru_notif',{}), team:load('iru_team',DEMO_TEAM), sessions:load('iru_sessions',DEMO_SESS) }; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download='iru-build-export.json'; a.click(); URL.revokeObjectURL(a.href); });
+    $('#btnDelete').addEventListener('click', ()=>{ if(confirm('Delete your account and data? This cannot be undone.')){ ['iru_profile','iru_org','iru_notif','iru_team','iru_sessions','iru_api_key','iru_recovery','iru_billing','iru_invoices','iru_avatar'].forEach(k=>localStorage.removeItem(k)); showToast('Account deleted (demo)'); } });
+
+    // A11y
+    function applyA11y(){ document.documentElement.style.fontSize = $('#a11yFont').value + '%'; document.body.style.lineHeight = ($('#a11yLine').value/100).toFixed(2); document.body.classList.toggle('a11y-contrast', $('#a11yContrast').checked); document.body.classList.toggle('a11y-reduce', $('#a11yReduceMotion').checked); }
+    ['a11yFont','a11yLine','a11yContrast','a11yReduceMotion'].forEach(id=> $('#'+id).addEventListener('input', applyA11y)); applyA11y();
+
+    // Audit
+    $('#btnRefreshAudit').addEventListener('click', ()=>{ renderAudit(); showToast('Audit refreshed'); });
+
+    // Quick search (Ctrl+K)
+    document.addEventListener('keydown', (e)=>{ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); const q=prompt('Quick search settings (e.g., "api", "billing")'); if(!q) return; const link=[...document.querySelectorAll('#sideNav .nav-link')].find(a=>a.textContent.toLowerCase().includes(q.toLowerCase())); if(link){ bootstrap.Tab.getOrCreateInstance(link).show(); window.scrollTo({top:document.querySelector('main').offsetTop-12,behavior:'smooth'}); } } });
+
+    // Load profile into hero + account
+    (function initProfile(){ const p=load('iru_profile'); if(p){ $('#name').value=p.name||''; $('#email').value=p.email||''; $('#title').value=p.title||''; $('#phone').value=p.phone||''; $('#tz').value=p.tz||'Africa/Kigali'; $('#lang').value=p.lang||'English'; $('#prefDark').checked=!!(p.pref&&p.pref.dark); $('#prefHints').checked=!(p.pref)&&true || (p.pref&&p.pref.hints); $('#prefBeta').checked=!!(p.pref&&p.pref.beta); $('#uName').textContent=p.name||'—'; $('#uEmail').textContent=p.email||'—'; if(p.pref&&p.pref.dark){ document.body.classList.add('bg-dark','text-white'); } }
+    })();
+  </script>
+</body>
+</html>

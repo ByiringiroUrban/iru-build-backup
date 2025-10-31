@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Interactive Demo</title>
+  <meta name="description" content="Hands‑on sandbox for IRU Build: paste a BoQ, tweak scenario sliders, and instantly see schedule, cost & carbon. Export plan and share with your team." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{
+      background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),
+                  radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),
+                  linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);
+    }
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .card-ghost{border:1px dashed #cfe3d2}
+    .gantt{width:100%;height:260px;border-radius:1rem;border:1px solid #e6ece9;background:#fff}
+    .mini{height:10px;border-radius:6px;background:#ecf7f4}
+    .token{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .6rem;border-radius:999px;border:1px solid #e6ece9;background:#fff}
+    .donut{width:180px;height:180px}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .table-sm td,.table-sm th{padding:.4rem .6rem}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:992px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Interactive Demo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scenario">Scenario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plan">Plan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#export">Export</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <button id="btnSample" class="btn btn-outline-success">Load Sample</button>
+          <a href="#contact" class="btn btn-iru">Book Full Demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge badge-soft rounded-pill">Hands‑on Sandbox</span>
+          <h1 class="display-5 fw-bolder mt-2">From <span class="text-gradient">BoQ</span> to baseline in minutes</h1>
+          <p class="lead text-muted">Paste a Bill of Quantities, tune the scenario, and generate a baseline schedule, cost and carbon with simple visualizations—right in your browser.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="pill">IFC/CAD → Tasks*</span>
+            <span class="pill">Critical path (simplified)</span>
+            <span class="pill">Cost & CO₂e estimates</span>
+            <span class="pill">Export CSV/JSON</span>
+          </div>
+          <div class="small text-muted mt-2">*This demo simulates parsing; production supports richer BIM integrations.</div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-white shadow-xl card-ghost">
+            <h6 class="mb-2">How it works</h6>
+            <ol class="small text-muted mb-3">
+              <li>Paste BoQ lines or upload CSV.</li>
+              <li>Pick scenario sliders: Speed, Cost, Carbon.</li>
+              <li>Generate → see Gantt, cost table, donuts.</li>
+              <li>Export & share, or book a live deep‑dive.</li>
+            </ol>
+            <div class="d-flex gap-2">
+              <label class="btn btn-outline-secondary btn-sm mb-0">
+                Upload CSV <input id="file" type="file" accept=".csv" hidden>
+              </label>
+              <button id="btnClear" class="btn btn-outline-secondary btn-sm">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INPUTS & SCENARIO -->
+  <section id="scenario" class="section pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="p-4 rounded-xl border bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Bill of Quantities</h5>
+              <div class="small text-muted">Format: <code>Item, Qty, Unit Cost, Category?</code></div>
+            </div>
+            <textarea id="boq" class="form-control" rows="10" placeholder="Concrete C25, 120, 95000, Structural
+Rebar T12, 800, 2000, Structural
+Masonry Block, 3000, 800, Masonry
+Aluminium Windows, 120, 210000, Envelope
+Electrical Wiring, 500, 12000, MEP
+AC Units, 12, 850000, MEP
+Painting, 3500, 2500, Finishes"></textarea>
+            <div class="small text-muted mt-2">Missing category? We'll auto‑classify common items.</div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 rounded-xl border bg-white h-100">
+            <h5 class="mb-3">Scenario & assumptions</h5>
+            <div class="row g-3 align-items-center">
+              <div class="col-sm-4"><label class="form-label">Speed (days)</label></div>
+              <div class="col-sm-8">
+                <input type="range" class="form-range" min="70" max="130" value="90" id="sDays">
+                <div class="d-flex justify-content-between small text-muted"><span>Faster</span><span><strong id="sDaysV">90</strong> baseline days</span><span>Slower</span></div>
+              </div>
+              <div class="col-sm-4"><label class="form-label">Cost impact</label></div>
+              <div class="col-sm-8">
+                <input type="range" class="form-range" min="85" max="115" value="100" id="sCost">
+                <div class="d-flex justify-content-between small text-muted"><span>Budget‑Lock</span><span><strong id="sCostV">×1.00</strong></span><span>Fast‑Track</span></div>
+              </div>
+              <div class="col-sm-4"><label class="form-label">Carbon target</label></div>
+              <div class="col-sm-8">
+                <input type="range" class="form-range" min="70" max="115" value="95" id="sCO2">
+                <div class="d-flex justify-content-between small text-muted"><span>Low‑Carbon</span><span><strong id="sCO2V">−5%</strong></span><span>High‑Carbon</span></div>
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button id="btnPlan" class="btn btn-iru">Generate Plan</button>
+              <button id="btnReset" class="btn btn-outline-success">Reset Assumptions</button>
+            </div>
+            <div class="small text-muted mt-2">Assumptions are illustrative; change sliders to see trade‑offs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN OUTPUT -->
+  <section id="plan" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Results</span>
+        <h2 class="fw-bold mt-2">Baseline schedule, cost & carbon</h2>
+        <p class="text-muted">Simplified critical path and task durations are derived from quantities, categories and scenario multipliers.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-xl-7">
+          <div class="p-3 rounded-xl bg-white shadow-sm h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong>Gantt (simplified)</strong>
+              <div class="small text-muted">Total: <span id="sumDays">0</span> days</div>
+            </div>
+            <svg id="gantt" class="gantt"></svg>
+            <div class="small text-muted mt-2">Hover bars for details; critical tasks are emphasized.</div>
+          </div>
+        </div>
+        <div class="col-xl-5">
+          <div class="p-3 rounded-xl bg-white shadow-sm h-100">
+            <div class="grid grid-3">
+              <div class="text-center">
+                <svg class="donut" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ecf7f4" stroke-width="6"/><circle id="donutCost" cx="21" cy="21" r="15.915" fill="transparent" stroke="#1b5e20" stroke-width="6" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 21 21)"/></svg>
+                <div class="mt-1 small text-muted">Cost used</div>
+                <div class="h5" id="costVal">Rwf 0</div>
+              </div>
+              <div class="text-center">
+                <svg class="donut" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ecf7f4" stroke-width="6"/><circle id="donutCO2" cx="21" cy="21" r="15.915" fill="transparent" stroke="#00bfa5" stroke-width="6" stroke-dasharray="0 100" stroke-linecap="round" transform="rotate(-90 21 21)"/></svg>
+                <div class="mt-1 small text-muted">CO₂e vs. base</div>
+                <div class="h5" id="co2Val">0 t</div>
+              </div>
+              <div class="text-center">
+                <div class="mini mb-2"><div id="prog" class="mini" style="width:0%"></div></div>
+                <div class="small text-muted">Scenario fit</div>
+                <div class="h5" id="fitVal">0%</div>
+              </div>
+            </div>
+            <hr>
+            <div class="table-responsive small">
+              <table class="table table-sm mb-0" id="tbl">
+                <thead><tr><th>Task</th><th>Days</th><th>Cost</th><th>CO₂e</th></tr></thead>
+                <tbody></tbody>
+                <tfoot class="fw-semibold"><tr><td>Total</td><td id="tDays">0</td><td id="tCost">Rwf 0</td><td id="tCO2">0 t</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-12">
+          <div class="p-3 rounded-xl bg-white shadow-sm">
+            <strong>Insights</strong>
+            <div id="insights" class="small text-muted mt-2">Generate a plan to see data‑driven notes and quick wins.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT & CONTACT -->
+  <section id="export" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="p-4 rounded-xl border bg-white">
+            <h5>Export & share</h5>
+            <p class="text-muted">Download your plan as CSV/JSON or save locally (browser only). Use this as a starting point before a full IRU Build engagement.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="btnCSV" class="btn btn-outline-success">Download CSV</button>
+              <button id="btnJSON" class="btn btn-outline-success">Download JSON</button>
+              <button id="btnSave" class="btn btn-outline-secondary">Save to browser</button>
+              <button id="btnLoad" class="btn btn-outline-secondary">Load saved</button>
+            </div>
+            <div id="saveMsg" class="small text-muted mt-2"></div>
+          </div>
+        </div>
+        <div class="col-lg-5" id="contact">
+          <div class="p-4 rounded-xl bg-light">
+            <h5>Ready for the full platform?</h5>
+            <div class="text-muted">We’ll ingest your real BIM/IFC and meters, set up roles, and calibrate models for your assets.</div>
+            <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20Live%20Demo" class="btn btn-iru mt-3">Book Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Interactive Demo</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Utilities ----------
+    const fmt = (n) => 'Rwf ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const el = (q) => document.querySelector(q);
+    const $ = (q) => document.querySelectorAll(q);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Sample data ----------
+    const SAMPLE = `Concrete C25, 120, 95000, Structural\nRebar T12, 800, 2000, Structural\nMasonry Block, 3000, 800, Masonry\nAluminium Windows, 120, 210000, Envelope\nElectrical Wiring, 500, 12000, MEP\nAC Units, 12, 850000, MEP\nPainting, 3500, 2500, Finishes`;
+
+    document.getElementById('btnSample').addEventListener('click', ()=>{ el('#boq').value = SAMPLE; window.scrollTo({top: el('#scenario').offsetTop - 60, behavior:'smooth'}); });
+    document.getElementById('btnClear').addEventListener('click', ()=>{ el('#boq').value=''; });
+
+    // ---------- File upload (CSV) ----------
+    document.getElementById('file').addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev)=>{ el('#boq').value = ev.target.result.trim(); };
+      reader.readAsText(f);
+      e.target.value = '';
+    });
+
+    // ---------- Scenario sliders sync ----------
+    const sDays = el('#sDays'), sCost = el('#sCost'), sCO2 = el('#sCO2');
+    const sDaysV = el('#sDaysV'), sCostV = el('#sCostV'), sCO2V = el('#sCO2V');
+    const sync = ()=>{ sDaysV.textContent = sDays.value; sCostV.textContent = '×' + (sCost.value/100).toFixed(2); sCO2V.textContent = (100 - sCO2.value) + '%'.replace('--','-'); };
+    [sDays,sCost,sCO2].forEach(r=> r.addEventListener('input', sync)); sync();
+    el('#btnReset').addEventListener('click', ()=>{ sDays.value=90; sCost.value=100; sCO2.value=95; sync(); });
+
+    // ---------- Parsing & classification ----------
+    const CATEGORY = {
+      structural: { rate: 0.16, co2: 0.55 }, // duration/day per qty factor & t/1M Rwf proxy
+      masonry:    { rate: 0.10, co2: 0.35 },
+      envelope:   { rate: 0.08, co2: 0.28 },
+      finishes:   { rate: 0.07, co2: 0.22 },
+      mep:        { rate: 0.06, co2: 0.30 },
+      other:      { rate: 0.05, co2: 0.25 },
+    };
+
+    function classify(name, given){
+      if(given) return given.toLowerCase();
+      const n = name.toLowerCase();
+      if(/concrete|rebar|beam|column/.test(n)) return 'structural';
+      if(/block|brick|mason|plaster/.test(n)) return 'masonry';
+      if(/window|door|façade|aluminium|envelope/.test(n)) return 'envelope';
+      if(/paint|tile|finish/.test(n)) return 'finishes';
+      if(/electrical|wiring|hvac|ac |pump|valve|mep/.test(n)) return 'mep';
+      return 'other';
+    }
+
+    function parseBoq(text){
+      const lines = text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      const items = [];
+      for(const line of lines){
+        const parts = line.split(',').map(x=>x.trim());
+        if(parts.length < 3) continue;
+        const [name, qtyRaw, unitRaw, catRaw] = parts;
+        const qty = parseFloat((qtyRaw||'').replace(/[^\d.]/g,'')) || 0;
+        const unit = parseFloat((unitRaw||'').replace(/[^\d.]/g,'')) || 0;
+        const cost = qty * unit;
+        const cat = classify(name, catRaw);
+        items.push({ name, qty, unit, cost, cat });
+      }
+      return items;
+    }
+
+    // ---------- Planner ----------
+    function plan(items){
+      if(!items.length) return null;
+      const baseDays = +sDays.value; // scenario base
+      const costMul = +sCost.value / 100; // scenario cost multiplier
+      const co2Mul  = +sCO2.value / 100; // higher number -> more CO2
+      let totalCost = 0, totalCO2 = 0, tasks=[];
+
+      // Calculate durations per category, then sequence in a simple staged order
+      const order = ['structural','masonry','envelope','mep','finishes','other'];
+      let start = 0;
+      for(const cat of order){
+        const group = items.filter(i=>i.cat===cat);
+        if(!group.length) continue;
+        const catMeta = CATEGORY[cat] || CATEGORY.other;
+        const rawCost = group.reduce((a,b)=>a+b.cost,0);
+        const duration = Math.max(3, Math.round(group.reduce((a,b)=> a + (b.qty*catMeta.rate), 0))); // naive
+        const cost = Math.round(rawCost * costMul);
+        const co2 = +(rawCost/1_000_000 * catMeta.co2 * co2Mul).toFixed(2);
+        totalCost += cost; totalCO2 += co2;
+        tasks.push({ name: cat.charAt(0).toUpperCase()+cat.slice(1), start, days: duration, cost, co2, critical: ['structural','masonry','mep'].includes(cat) });
+        start += Math.round(duration * (baseDays/90));
+      }
+      const totalDays = tasks.length ? tasks[tasks.length-1].start + tasks[tasks.length-1].days : 0;
+      return { tasks, totalDays, totalCost, totalCO2 };
+    }
+
+    // ---------- Render Gantt & tables ----------
+    function render(plan){
+      if(!plan){ el('#insights').textContent='Add BoQ and click Generate Plan.'; return; }
+      // SVG Gantt
+      const svg = el('#gantt');
+      const w = svg.clientWidth || svg.parentElement.clientWidth; const h = svg.clientHeight || 260;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML='';
+      const pad = 24; const barH = 28; const gap = 12; const maxEnd = Math.max(...plan.tasks.map(t=>t.start+t.days), 1);
+      plan.tasks.forEach((t, idx)=>{
+        const y = pad + idx*(barH+gap);
+        const x = pad + (t.start/maxEnd)*(w - pad*2);
+        const width = Math.max(4, (t.days/maxEnd)*(w - pad*2));
+        const color = t.critical ? '#1b5e20' : '#00bfa5';
+        const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('rx', 8); rect.setAttribute('ry', 8);
+        rect.setAttribute('width', width); rect.setAttribute('height', barH);
+        rect.setAttribute('fill', color); rect.setAttribute('opacity', t.critical?0.95:0.8);
+        rect.addEventListener('mouseover', ()=>{ tooltip(`${t.name}: ${t.days} days, ${fmt(t.cost)}, ${t.co2} t`, x+width/2, y-4); });
+        rect.addEventListener('mouseout', ()=> tooltip());
+        svg.appendChild(rect);
+        // label
+        const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+        label.setAttribute('x', x+6); label.setAttribute('y', y+barH/1.6); label.setAttribute('fill', '#fff'); label.setAttribute('font-size','12'); label.textContent = t.name;
+        svg.appendChild(label);
+      });
+      // Axis
+      const axis = document.createElementNS('http://www.w3.org/2000/svg','line');
+      axis.setAttribute('x1', pad); axis.setAttribute('x2', w-pad); axis.setAttribute('y1', h-20); axis.setAttribute('y2', h-20); axis.setAttribute('stroke', '#dfe6e1'); axis.setAttribute('stroke-width','2');
+      svg.appendChild(axis);
+      for(let d=0; d<=5; d++){
+        const tx = pad + d*(w-pad*2)/5; const t = Math.round(plan.totalDays*d/5);
+        const mark = document.createElementNS('http://www.w3.org/2000/svg','text');
+        mark.setAttribute('x', tx); mark.setAttribute('y', h-6); mark.setAttribute('fill', '#6c757d'); mark.setAttribute('font-size','11'); mark.textContent = t+' d';
+        svg.appendChild(mark);
+      }
+
+      // Donuts
+      const costPct = 100; // relative to full cost donut
+      el('#donutCost').setAttribute('stroke-dasharray', `${costPct} ${100-costPct}`);
+      el('#costVal').textContent = fmt(plan.totalCost);
+      const baseCO2 = plan.totalCO2 / (+sCO2.value/100); // reverse scenario multiplier
+      const co2Pct = Math.min(100, Math.max(0, Math.round(plan.totalCO2/baseCO2*100)));
+      el('#donutCO2').setAttribute('stroke-dasharray', `${co2Pct} ${100-co2Pct}`);
+      el('#co2Val').textContent = plan.totalCO2.toFixed(2)+' t';
+
+      // Fit indicator (naive blend of sliders toward center)
+      const fit = Math.round(100 - (Math.abs(sDays.value-90)/40*30 + Math.abs(sCost.value-100)/15*40 + Math.abs(sCO2.value-95)/25*30));
+      el('#prog').style.width = Math.max(0, Math.min(100, fit))+'%';
+      el('#fitVal').textContent = Math.max(0, Math.min(100, fit))+'%';
+
+      // Table
+      const tb = el('#tbl tbody'); tb.innerHTML = '';
+      let sumDays=0; plan.tasks.forEach(t=>{ sumDays += t.days; tb.insertAdjacentHTML('beforeend', `<tr><td>${t.name}${t.critical? ' <span class="token">Critical</span>':''}</td><td>${t.days}</td><td>${fmt(t.cost)}</td><td>${t.co2} t</td></tr>`); });
+      el('#tDays').textContent = sumDays; el('#tCost').textContent = fmt(plan.totalCost); el('#tCO2').textContent = plan.totalCO2.toFixed(2)+' t'; el('#sumDays').textContent = plan.totalDays;
+
+      // Insights
+      const top = [...plan.tasks].sort((a,b)=>b.cost-a.cost)[0];
+      const slow = [...plan.tasks].sort((a,b)=>b.days-a.days)[0];
+      el('#insights').innerHTML = `
+        <ul class="mb-0">
+          <li><strong>${slow.name}</strong> dominates the schedule at <strong>${slow.days} days</strong>. Consider parallel crews if feasible.</li>
+          <li><strong>${top.name}</strong> is the largest cost block (<strong>${fmt(top.cost)}</strong>). Explore supplier alternatives and VE options.</li>
+          <li>Scenario implies <strong>${el('#fitVal').textContent}</strong> fit to balanced targets. Tweak sliders to stress‑test trade‑offs.</li>
+        </ul>`;
+
+      // cache current plan
+      window.__lastPlan = plan;
+    }
+
+    // Simple tooltip for SVG
+    let tip; function tooltip(text, x, y){
+      if(!text){ if(tip){ tip.remove(); tip=null;} return; }
+      tip = document.createElement('div'); tip.className='position-absolute bg-dark text-white small px-2 py-1 rounded-3'; tip.style.pointerEvents='none'; tip.style.zIndex=10;
+      tip.textContent = text; document.body.appendChild(tip);
+      const r = el('#gantt').getBoundingClientRect();
+      tip.style.left = (r.left + x + 8) + 'px'; tip.style.top = (r.top + y) + 'px';
+    }
+
+    // ---------- Actions ----------
+    el('#btnPlan').addEventListener('click', ()=>{
+      const items = parseBoq(el('#boq').value.trim());
+      if(!items.length){ alert('Please paste a valid BoQ (one item per line: name, qty, unit cost, optional category).'); return; }
+      const p = plan(items); render(p);
+    });
+
+    // ---------- Export ----------
+    function toCSV(plan){
+      const head = 'Task,Start (d),Days,Cost (Rwf),CO2e (t)';
+      const rows = plan.tasks.map(t=>[t.name,t.start,t.days,t.cost,t.co2].join(','));
+      rows.push(['TOTAL','',plan.totalDays,plan.totalCost,plan.totalCO2].join(','));
+      return [head,...rows].join('\n');
+    }
+    function download(name, text){
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'text/plain'})); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    }
+    el('#btnCSV').addEventListener('click', ()=>{ if(!window.__lastPlan){ alert('Generate a plan first.'); return;} download('iru-build-plan.csv', toCSV(window.__lastPlan)); });
+    el('#btnJSON').addEventListener('click', ()=>{ if(!window.__lastPlan){ alert('Generate a plan first.'); return;} download('iru-build-plan.json', JSON.stringify(window.__lastPlan, null, 2)); });
+
+    // ---------- Save/Load ----------
+    el('#btnSave').addEventListener('click', ()=>{ if(!window.__lastPlan){ alert('Generate a plan first.'); return;} localStorage.setItem('iru_build_demo_boq', el('#boq').value); localStorage.setItem('iru_build_demo_plan', JSON.stringify(window.__lastPlan)); el('#saveMsg').textContent='Saved locally in your browser.'; });
+    el('#btnLoad').addEventListener('click', ()=>{ const b = localStorage.getItem('iru_build_demo_boq'); const p = localStorage.getItem('iru_build_demo_plan'); if(b){ el('#boq').value=b; } if(p){ try{ render(JSON.parse(p)); }catch{} } el('#saveMsg').textContent='Loaded previous demo from your browser.'; });
+
+    // Resize handler to keep Gantt crisp
+    window.addEventListener('resize', ()=>{ if(window.__lastPlan) render(window.__lastPlan); });
+  </script>
+</body>
+</html>

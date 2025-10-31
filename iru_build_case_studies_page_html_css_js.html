@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Case Studies</title>
+  <meta name="description" content="Real outcomes from IRU Build deployments: residential estates, commercial towers, mixed‑use campuses, and city pilots. Explore goals, approach, KPIs, timelines, and testimonials." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{
+      background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),
+                  radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),
+                  linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);
+    }
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .study-card{border:1px solid #e6ece9}
+    .study-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.08);transform:translateY(-2px)}
+    .kpi{font-weight:800;font-size:1.8rem}
+    .progress{height:8px}
+    .gallery img{object-fit:cover;height:160px;width:100%;border-radius:1rem}
+    .timeline{position:relative;padding-left:1.5rem}
+    .timeline::before{content:"";position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:#dfe6e1}
+    .timeline-item{position:relative;margin-bottom:1rem}
+    .timeline-item::before{content:"";position:absolute;left:-.15rem;top:.2rem;width:10px;height:10px;border-radius:50%;background:var(--iru-primary)}
+    .table-sticky thead th{position:sticky;top:0;background:#fff;z-index:1}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .print-note{border:1px dashed #cfe3d2}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Case Studies</a></li>
+          <li class="nav-item"><a class="nav-link" href="#filters">Filter</a></li>
+          <li class="nav-item"><a class="nav-link" href="#matrix">Outcomes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#submit">Share yours</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="#print" id="printBtn" class="btn btn-outline-secondary">Print/PDF</a>
+          <a href="#contact" class="btn btn-iru">Start Your Pilot</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft rounded-pill">Validated Impact</span>
+          <h1 class="display-5 fw-bolder mt-2">Real results with <span class="text-gradient">IRU Build</span></h1>
+          <p class="lead text-muted">From estates to city pilots—see how teams cut downtime, energy and costs while improving tenant satisfaction and delivery speed.</p>
+          <div class="d-flex gap-2 flex-wrap mt-2">
+            <span class="pill">Residential</span>
+            <span class="pill">Commercial</span>
+            <span class="pill">Mixed‑Use</span>
+            <span class="pill">City & Campus</span>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-xl bg-white shadow-xl print-note">
+            <h6 class="mb-1">Download tip</h6>
+            <div class="small text-muted">Click <em>Print/PDF</em> to export this page as a client‑ready PDF, including metrics and timelines.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTERS -->
+  <section id="filters" class="section pt-0">
+    <div class="container">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <strong>Filter:</strong>
+        <button class="btn btn-outline-success btn-sm active" data-filter="all">All</button>
+        <button class="btn btn-outline-success btn-sm" data-filter="residential">Residential</button>
+        <button class="btn btn-outline-success btn-sm" data-filter="commercial">Commercial</button>
+        <button class="btn btn-outline-success btn-sm" data-filter="mixed">Mixed‑Use</button>
+        <button class="btn btn-outline-success btn-sm" data-filter="city">City & Campus</button>
+        <div class="ms-auto input-group" style="max-width:320px">
+          <span class="input-group-text">Search</span>
+          <input class="form-control" id="search" placeholder="Name, location, metric…"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDY CARDS -->
+  <section class="section pt-4">
+    <div class="container">
+      <div class="row g-4" id="studies">
+        <!-- Residential Estate -->
+        <div class="col-md-6 col-xl-4 study" data-tags="residential mixed kigali rent nps">
+          <div class="study-card rounded-xl p-3 h-100">
+            <div class="gallery mb-3">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop" alt="Residential estate"/>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Kigali Residences (500 units)</h5>
+              <span class="badge badge-soft rounded-pill">Residential</span>
+            </div>
+            <div class="text-muted small">Kigali, Rwanda • Operate AI + Tenant App</div>
+            <hr>
+            <div class="row text-center">
+              <div class="col-4"><div class="kpi" data-kpi="38">0%</div><div class="small text-muted">Downtime ↓</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="98">0%</div><div class="small text-muted">Rent collection ↑</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="18">0</div><div class="small text-muted">NPS +</div></div>
+            </div>
+            <div class="mt-3">
+              <div class="small text-muted mb-1"><strong>Approach:</strong> predictive work orders, mobile technicians, arrears automation.</div>
+              <div class="progress mb-2"><div class="progress-bar bg-success" style="width:85%"></div></div>
+              <div class="small text-muted">Go‑live in 6 weeks • ROI in 3 months</div>
+            </div>
+            <div class="mt-3">
+              <div class="timeline">
+                <div class="timeline-item small"><strong>Week 1–2:</strong> Asset audit & ticket taxonomy</div>
+                <div class="timeline-item small"><strong>Week 3–4:</strong> Technicians app & SLA setup</div>
+                <div class="timeline-item small"><strong>Week 5–6:</strong> Tenant app launch & arrears flows</div>
+              </div>
+            </div>
+            <blockquote class="blockquote small mt-3 mb-0"><em>“Our fix‑time dropped by a third and residents noticed within two weeks.”</em><footer class="blockquote-footer">Estate Manager</footer></blockquote>
+          </div>
+        </div>
+        
+        <!-- Commercial Tower -->
+        <div class="col-md-6 col-xl-4 study" data-tags="commercial tower gantt cost carbon">
+          <div class="study-card rounded-xl p-3 h-100">
+            <div class="gallery mb-3">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop" alt="Commercial tower"/>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Central Tower (20 storeys)</h5>
+              <span class="badge badge-soft rounded-pill">Commercial</span>
+            </div>
+            <div class="text-muted small">EA Capital • Construct AI</div>
+            <hr>
+            <div class="row text-center">
+              <div class="col-4"><div class="kpi" data-kpi="14">0</div><div class="small text-muted">Days saved</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="12">0%</div><div class="small text-muted">Cost variance ↓</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="9">0%</div><div class="small text-muted">Embodied CO₂e ↓</div></div>
+            </div>
+            <div class="mt-3">
+              <div class="small text-muted mb-1"><strong>Approach:</strong> BoQ → baseline, scenario planner, materials ledger.</div>
+              <div class="progress mb-2"><div class="progress-bar bg-success" style="width:70%"></div></div>
+              <div class="small text-muted">Go‑live in 8 weeks • ROI before topping‑out</div>
+            </div>
+            <div class="mt-3">
+              <div class="timeline">
+                <div class="timeline-item small"><strong>Week 1–3:</strong> IFC/CAD ingest & critical path</div>
+                <div class="timeline-item small"><strong>Week 4–6:</strong> Scenario planner & risk heatmaps</div>
+                <div class="timeline-item small"><strong>Week 7–8:</strong> Carbon alternatives & sign‑off</div>
+              </div>
+            </div>
+            <blockquote class="blockquote small mt-3 mb-0"><em>“The co‑pilot flagged dependencies we missed and gave us days back.”</em><footer class="blockquote-footer">Project Director</footer></blockquote>
+          </div>
+        </div>
+
+        <!-- Mixed‑Use Campus -->
+        <div class="col-md-6 col-xl-4 study" data-tags="mixed campus mobility energy pv battery">
+          <div class="study-card rounded-xl p-3 h-100">
+            <div class="gallery mb-3">
+              <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="Mixed‑use campus"/>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Riverside Campus</h5>
+              <span class="badge badge-soft rounded-pill">Mixed‑Use</span>
+            </div>
+            <div class="text-muted small">Regional • Operate AI + Green Home AI</div>
+            <hr>
+            <div class="row text-center">
+              <div class="col-4"><div class="kpi" data-kpi="27">0%</div><div class="small text-muted">Energy ↓</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="22">0%</div><div class="small text-muted">Peak charges ↓</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="31">0%</div><div class="small text-muted">Comfort score ↑</div></div>
+            </div>
+            <div class="mt-3">
+              <div class="small text-muted mb-1"><strong>Approach:</strong> PV & battery orchestration, TOU optimization, comfort autopilot.</div>
+              <div class="progress mb-2"><div class="progress-bar bg-success" style="width:90%"></div></div>
+              <div class="small text-muted">Go‑live in 5 weeks • ROI in 4 months</div>
+            </div>
+            <div class="mt-3">
+              <div class="timeline">
+                <div class="timeline-item small"><strong>Week 1–2:</strong> Meter & inverter integration</div>
+                <div class="timeline-item small"><strong>Week 3–4:</strong> Comfort modes & alerts</div>
+                <div class="timeline-item small"><strong>Week 5:</strong> Peak‑shaving rules & review</div>
+              </div>
+            </div>
+            <blockquote class="blockquote small mt-3 mb-0"><em>“Bills dropped and complaints dropped with them—we kept comfort.”</em><footer class="blockquote-footer">Facilities Lead</footer></blockquote>
+          </div>
+        </div>
+
+        <!-- City Pilot -->
+        <div class="col-md-6 col-xl-4 study" data-tags="city utilities mobility waste safety digital twin">
+          <div class="study-card rounded-xl p-3 h-100">
+            <div class="gallery mb-3">
+              <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1200&auto=format&fit=crop" alt="City skyline"/>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">City Pilot — DataHub</h5>
+              <span class="badge badge-soft rounded-pill">City & Campus</span>
+            </div>
+            <div class="text-muted small">Smart city office • City DataHub</div>
+            <hr>
+            <div class="row text-center">
+              <div class="col-4"><div class="kpi" data-kpi="12">0%</div><div class="small text-muted">Service time ↓</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="4">0</div><div class="small text-muted">Dept. connected</div></div>
+              <div class="col-4"><div class="kpi" data-kpi="1.5">0×</div><div class="small text-muted">Issue visibility ↑</div></div>
+            </div>
+            <div class="mt-3">
+              <div class="small text-muted mb-1"><strong>Approach:</strong> Map overlays, KPI tiles, alerts & playbooks across utilities, mobility and waste.</div>
+              <div class="progress mb-2"><div class="progress-bar bg-success" style="width:60%"></div></div>
+              <div class="small text-muted">Go‑live in 10 weeks • Phased rollout</div>
+            </div>
+            <div class="mt-3">
+              <div class="timeline">
+                <div class="timeline-item small"><strong>Week 1–4:</strong> Data connectors & governance</div>
+                <div class="timeline-item small"><strong>Week 5–8:</strong> Map & alert playbooks</div>
+                <div class="timeline-item small"><strong>Week 9–10:</strong> Executive scorecard</div>
+              </div>
+            </div>
+            <blockquote class="blockquote small mt-3 mb-0"><em>“For the first time, everyone saw the same live picture and acted faster.”</em><footer class="blockquote-footer">City Coordinator</footer></blockquote>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOME MATRIX -->
+  <section id="matrix" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Outcomes</span>
+        <h2 class="fw-bold mt-2">What changes with IRU Build</h2>
+      </div>
+      <div class="table-responsive table-sticky rounded-xl border bg-white">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="min-width:260px">Metric</th>
+              <th>Residential</th>
+              <th>Commercial</th>
+              <th>Mixed‑Use</th>
+              <th>City & Campus</th>
+            </tr>
+          </thead>
+          <tbody class="small text-muted">
+            <tr><td>Operational downtime</td><td>↓ 30–40%</td><td>↓ 15–25%</td><td>↓ 20–30%</td><td>↓ 10–20%</td></tr>
+            <tr><td>Energy bill</td><td>↓ 15–25%</td><td>↓ 8–15%</td><td>↓ 20–30%</td><td>↓ 5–12%</td></tr>
+            <tr><td>Peak demand charges</td><td>↓ 10–20%</td><td>↓ 8–12%</td><td>↓ 18–25%</td><td>↓ 5–10%</td></tr>
+            <tr><td>Tenant/Resident NPS</td><td>↑ 10–20</td><td>↑ 6–12</td><td>↑ 12–22</td><td>↑ 4–8</td></tr>
+            <tr><td>Schedule variance</td><td>—</td><td>↓ 8–15%</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SLIDER -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Voices</span>
+        <h2 class="fw-bold mt-2">What partners say</h2>
+      </div>
+      <div id="testi" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="p-4 rounded-xl bg-light mx-auto" style="max-width:820px">
+              <p class="lead mb-1">“IRU Build paid for itself in months—work orders finally closed on time.”</p>
+              <div class="small text-muted">COO, Property Group</div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="p-4 rounded-xl bg-light mx-auto" style="max-width:820px">
+              <p class="lead mb-1">“The scenario planner exposed risk we didn’t see in Primavera.”</p>
+              <div class="small text-muted">Head of Projects, General Contractor</div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="p-4 rounded-xl bg-light mx-auto" style="max-width:820px">
+              <p class="lead mb-1">“Energy savings came without comfort complaints—residents love it.”</p>
+              <div class="small text-muted">Facilities Lead, Mixed‑Use Campus</div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testi" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testi" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT YOUR STORY -->
+  <section id="submit" class="section bg-dark text-white">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h2 class="fw-bold">Have a success story?</h2>
+          <p class="text-white-50">Share your deployment details. We’ll create a verified case study for your portfolio.</p>
+        </div>
+        <div class="col-lg-5">
+          <form id="storyForm" class="row g-2">
+            <div class="col-12"><input class="form-control" placeholder="Organization" required></div>
+            <div class="col-12"><input class="form-control" placeholder="Contact email" type="email" required></div>
+            <div class="col-12"><textarea class="form-control" rows="2" placeholder="Summary of results (metrics, timeframe)" required></textarea></div>
+            <div class="col-12 d-flex justify-content-between align-items-center">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="c1" required><label for="c1" class="form-check-label small">I agree to be contacted</label></div>
+              <button class="btn btn-iru" type="submit">Submit</button>
+            </div>
+          </form>
+          <div id="storySuccess" class="alert alert-success mt-3 d-none rounded-4">Thank you! We’ll reach out soon.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FOOTER -->
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Case Studies</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // KPI count up
+    const kpis = document.querySelectorAll('.kpi');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          const el = e.target; const target = parseFloat(el.dataset.kpi);
+          let i = 0; const step = Math.max(1, Math.ceil(target/60));
+          const id = setInterval(()=>{ i+=step; if(i>=target){ i=target; clearInterval(id);} el.textContent = (String(target).includes('.')? i.toFixed(1): i) + (el.textContent.trim().endsWith('%')?'%':''); }, 16);
+          io.unobserve(el);
+        }
+      })
+    }, {threshold:.6});
+    kpis.forEach(k => io.observe(k));
+
+    // Filter & search
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.study');
+    let activeFilter = 'all';
+    filterBtns.forEach(b=> b.addEventListener('click', ()=>{
+      filterBtns.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+      activeFilter = b.dataset.filter; applyFilter();
+    }));
+    document.getElementById('search').addEventListener('input', applyFilter);
+    function applyFilter(){
+      const q = (document.getElementById('search').value||'').toLowerCase();
+      cards.forEach(c=>{
+        const tags = c.dataset.tags;
+        const f = activeFilter==='all' || tags.includes(activeFilter);
+        const s = !q || (c.textContent.toLowerCase().includes(q) || tags.includes(q));
+        c.classList.toggle('d-none', !(f && s));
+      })
+    }
+
+    // Print/PDF
+    document.getElementById('printBtn').addEventListener('click', (e)=>{ e.preventDefault(); window.print(); });
+
+    // Form submit demo
+    document.getElementById('storyForm').addEventListener('submit', e=>{ e.preventDefault(); document.getElementById('storySuccess').classList.remove('d-none'); e.target.reset(); });
+  </script>
+</body>
+</html>

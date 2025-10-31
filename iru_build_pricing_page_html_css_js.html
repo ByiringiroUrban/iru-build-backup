@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Pricing</title>
+  <meta name="description" content="Pricing for IRU Build: Starter, Growth, and Enterprise plans in Rwandan Francs (RWF). Add‑ons, ROI estimator, and quote builder." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{
+      background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),
+                  radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),
+                  linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);
+    }
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .pricing-card{border:1px solid #e6ece9}
+    .pricing-card.popular{border-color:var(--iru-primary)}
+    .pricing-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.08)}
+    .feature li{margin:.35rem 0}
+    .table-sticky thead th{position:sticky;top:0;background:#fff;z-index:1}
+    .add-on{border:1px dashed #cfe3d2}
+    .quote{border:1px solid #dfe6e1}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#matrix">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#estimate">Estimator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="d-flex gap-2 align-items-center">
+          <div class="form-check form-switch me-2">
+            <input class="form-check-input" type="checkbox" id="billSwitch">
+            <label class="form-check-label" for="billSwitch">Yearly <span class="badge bg-success-subtle text-success ms-1">Save 15%</span></label>
+          </div>
+          <a href="#quote" class="btn btn-iru">Build Quote</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge badge-soft rounded-pill">Transparent pricing in RWF</span>
+          <h1 class="display-5 fw-bolder mt-2">Simple plans, <span class="text-gradient">serious value</span></h1>
+          <p class="lead text-muted">Start with one site or scale city‑wide. Toggle yearly billing for instant savings. All plans include secure hosting, updates, and support.</p>
+          <div class="d-flex gap-2 flex-wrap mt-2">
+            <span class="pill">Cards & Mobile Money</span>
+            <span class="pill">Cancel anytime</span>
+            <span class="pill">SLA on Enterprise</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-white shadow-xl">
+            <h5 class="mb-1">What’s included in every plan</h5>
+            <ul class="text-muted small mb-0 feature">
+              <li>Role‑based access control (RBAC)</li>
+              <li>Data encryption at rest & in transit</li>
+              <li>Tenant app (core), email support</li>
+              <li>CSV export & basic webhooks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRICING TIERS -->
+  <section class="section">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <!-- Starter -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card rounded-xl p-4 h-100">
+            <h5>Starter</h5>
+            <p class="text-muted">SMEs & HOAs</p>
+            <div class="display-6 fw-bold"><span class="price" data-plan="starter" data-month="300000" data-year="3060000">Rwf 300,000</span><span class="fs-6 text-muted">/site</span></div>
+            <ul class="mt-3 text-muted small feature">
+              <li>PMS basics & tenant app</li>
+              <li>5 IoT devices included</li>
+              <li>3 admin seats</li>
+              <li>Email support</li>
+            </ul>
+            <a href="#quote" class="btn btn-outline-success w-100">Choose Starter</a>
+          </div>
+        </div>
+        <!-- Growth -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card rounded-xl p-4 h-100 popular position-relative">
+            <span class="position-absolute top-0 start-50 translate-middle badge bg-success">Most Popular</span>
+            <h5>Growth</h5>
+            <p class="text-muted">Developers & Estates</p>
+            <div class="display-6 fw-bold"><span class="price" data-plan="growth" data-month="900000" data-year="9180000">Rwf 900,000</span><span class="fs-6 text-muted">/site</span></div>
+            <ul class="mt-3 text-muted small feature">
+              <li>AI Planning Co‑pilot</li>
+              <li>Predictive maintenance</li>
+              <li>50 IoT devices, 10 seats</li>
+              <li>Phone + email support</li>
+            </ul>
+            <a href="#quote" class="btn btn-iru w-100">Choose Growth</a>
+          </div>
+        </div>
+        <!-- Enterprise -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card rounded-xl p-4 h-100">
+            <h5>Enterprise</h5>
+            <p class="text-muted">Cities & Campuses</p>
+            <div class="display-6 fw-bold">Custom</div>
+            <ul class="mt-3 text-muted small feature">
+              <li>City DataHub & Digital Twin</li>
+              <li>Private cloud/VPC & SSO</li>
+              <li>99.9% SLA & dedicated CSM</li>
+              <li>Onboarding & training</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline-success w-100">Talk to Sales</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="small text-muted mt-3">
+        Prices exclude applicable taxes. Yearly billing applies a 15% discount to the monthly equivalent. “Per site” means one physical property or campus.
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE MATRIX -->
+  <section id="matrix" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Compare</span>
+        <h2 class="fw-bold mt-2">Capabilities by plan</h2>
+      </div>
+      <div class="table-responsive table-sticky rounded-xl border bg-white">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="min-width:260px">Feature</th>
+              <th>Starter</th>
+              <th>Growth</th>
+              <th>Enterprise</th>
+            </tr>
+          </thead>
+          <tbody class="small text-muted">
+            <tr><td>Tenant app</td><td>✔️</td><td>✔️</td><td>✔️</td></tr>
+            <tr><td>PMS (tickets, assets, notices)</td><td>Core</td><td>Advanced</td><td>Advanced</td></tr>
+            <tr><td>AI Planning Co‑pilot</td><td>—</td><td>✔️</td><td>✔️</td></tr>
+            <tr><td>Predictive maintenance</td><td>—</td><td>✔️</td><td>✔️</td></tr>
+            <tr><td>IoT devices included</td><td>5</td><td>50</td><td>Custom</td></tr>
+            <tr><td>Admin seats</td><td>3</td><td>10</td><td>Custom</td></tr>
+            <tr><td>Dashboards & reports</td><td>Standard</td><td>Advanced</td><td>Executive + City</td></tr>
+            <tr><td>SSO (OAuth/SAML)</td><td>—</td><td>Add‑on</td><td>✔️</td></tr>
+            <tr><td>Private cloud/VPC</td><td>—</td><td>Add‑on</td><td>✔️</td></tr>
+            <tr><td>Digital Twin / City DataHub</td><td>—</td><td>Add‑on</td><td>✔️</td></tr>
+            <tr><td>Support</td><td>Email</td><td>Phone + Email</td><td>CSM + SLA 99.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD‑ONS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Add‑ons</span>
+        <h2 class="fw-bold mt-2">Scale as you grow</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl add-on h-100">
+            <h6>Extra IoT devices</h6>
+            <div class="h5">Rwf 6,500 <span class="fs-6 text-muted">/device/mo</span></div>
+            <p class="small text-muted mb-0">Beyond plan limits. Includes ingestion & dashboards.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl add-on h-100">
+            <h6>Extra admin seats</h6>
+            <div class="h5">Rwf 18,000 <span class="fs-6 text-muted">/seat/mo</span></div>
+            <p class="small text-muted mb-0">Role‑based access, audit logs included.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl add-on h-100">
+            <h6>SSO (OAuth/SAML)</h6>
+            <div class="h5">Rwf 240,000 <span class="fs-6 text-muted">/site/mo</span></div>
+            <p class="small text-muted mb-0">Enterprise auth with SCIM provisioning.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-4 rounded-xl add-on h-100">
+            <h6>Private cloud / VPC</h6>
+            <div class="h5">Rwf 1,150,000 <span class="fs-6 text-muted">/site/mo</span></div>
+            <p class="small text-muted mb-0">Isolated resources, custom data residency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR / QUOTE BUILDER -->
+  <section id="estimate" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Estimator</span>
+        <h2 class="fw-bold mt-2">Build your quote</h2>
+        <p class="text-muted">Front‑end estimator for planning. For a formal proposal, submit the quote and we’ll confirm details.</p>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-white shadow-sm h-100">
+            <h6 class="mb-3">1) Plan & scope</h6>
+            <div class="mb-3">
+              <label class="form-label">Plan</label>
+              <select id="plan" class="form-select">
+                <option value="starter" selected>Starter</option>
+                <option value="growth">Growth</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Billing</label>
+              <select id="billing" class="form-select">
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly (save 15%)</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label"># Sites</label>
+                <input type="number" id="sites" class="form-control" min="1" value="1" />
+              </div>
+              <div class="col-6">
+                <label class="form-label">Units per site</label>
+                <input type="number" id="units" class="form-control" min="1" value="200" />
+              </div>
+            </div>
+            <hr>
+            <h6 class="mb-2">2) Add‑ons</h6>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">Extra IoT devices/site</label>
+                <input type="number" id="extraDevices" class="form-control" min="0" value="0" />
+              </div>
+              <div class="col-6">
+                <label class="form-label">Extra admin seats/site</label>
+                <input type="number" id="extraSeats" class="form-control" min="0" value="0" />
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="addonSSO" />
+                  <label class="form-check-label" for="addonSSO">Add SSO (OAuth/SAML)</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="addonVPC" />
+                  <label class="form-check-label" for="addonVPC">Add Private cloud / VPC</label>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <h6 class="mb-2">3) Optional currency view</h6>
+            <div class="input-group">
+              <span class="input-group-text">Rwf → USD</span>
+              <input type="number" id="fx" class="form-control" value="0.00079" step="0.00001" />
+              <span class="input-group-text">rate</span>
+            </div>
+            <div class="form-text">For display only; enter your preferred reference rate.</div>
+            <hr>
+            <h6 class="mb-2">4) Promo code</h6>
+            <div class="input-group">
+              <input type="text" id="coupon" class="form-control" placeholder="Enter code" />
+              <button class="btn btn-outline-success" id="applyCoupon" type="button">Apply</button>
+            </div>
+            <div id="couponMsg" class="small mt-2"></div>
+            <div class="d-grid mt-3">
+              <button class="btn btn-iru" id="calc">Calculate</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="p-4 rounded-xl bg-white shadow-sm h-100 quote">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0">Quote preview</h5>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="print">Print</button>
+                <a href="#contact" class="btn btn-iru btn-sm">Submit for Proposal</a>
+              </div>
+            </div>
+            <div id="out" class="text-muted">Fill the form and click Calculate.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ & CONTACT -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Questions</span>
+        <h2 class="fw-bold mt-2">Pricing & billing FAQ</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="accordion" id="faqLeft">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">What does “per site” mean?</button></h2>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqLeft"><div class="accordion-body">A site is a discrete property or campus billed as one operational unit. Multi‑site portfolios can mix plans per site.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">Can I switch plans later?</button></h2>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqLeft"><div class="accordion-body">Yes. Upgrades take effect immediately; downgrades at the next billing cycle.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">Which payment methods are supported?</button></h2>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqLeft"><div class="accordion-body">Cards and major mobile‑money options. Enterprise can be invoiced via bank transfer.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="accordion" id="faqRight">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">Do you offer NGOs or education discounts?</button></h2>
+              <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">Yes, we provide tailored discounts for NGOs, schools, and public institutions. Contact us for eligibility.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5">What about data residency and privacy?</button></h2>
+              <div id="a5" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">We offer data residency options and strict privacy controls. Enterprise adds VPC and custom retention policies.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a6">Is support included?</button></h2>
+              <div id="a6" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">Yes—email support in Starter; email + phone in Growth; dedicated CSM and SLA in Enterprise.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="p-4 rounded-xl bg-light mt-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-8">
+            <h5 class="mb-1">Need a formal quote or procurement docs?</h5>
+            <div class="text-muted">Share your details and we’ll return a signed proposal with timelines.</div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20Pricing%20Request" class="btn btn-iru">Email Sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Pricing</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Utils
+    const fmtRwf = n => 'Rwf ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const fmtUSD = (n, fx) => '$ ' + (Math.round(n*fx)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    // Pricing toggle
+    const switcher = document.getElementById('billSwitch');
+    const prices = document.querySelectorAll('.price');
+    function refreshPrices(){
+      prices.forEach(p => {
+        const m = +p.dataset.month; const y = +p.dataset.year * .85; // 15% yearly discount
+        p.textContent = fmtRwf(switcher.checked ? y : m);
+      });
+    }
+    switcher.addEventListener('change', refreshPrices);
+    refreshPrices();
+
+    // Quote builder
+    const PLAN_PRICING = {
+      starter: { month: 300000, year: 3060000 },
+      growth:  { month: 900000, year: 9180000 },
+    };
+    const ADDONS = {
+      device: 6500,      // per device per month
+      seat: 18000,       // per seat per month
+      sso: 240000,       // per site per month
+      vpc: 1150000       // per site per month
+    };
+
+    let coupon = { code:null, pct:0 };
+
+    document.getElementById('applyCoupon').addEventListener('click', () => {
+      const field = document.getElementById('coupon');
+      const msg = document.getElementById('couponMsg');
+      const code = (field.value || '').trim().toUpperCase();
+      // Demo logic: SAMPLE10 => 10%, NGO20 => 20%
+      if(code === 'SAMPLE10'){ coupon = {code, pct:10}; msg.textContent = 'Coupon applied: 10% off'; msg.className='small text-success'; }
+      else if(code === 'NGO20'){ coupon = {code, pct:20}; msg.textContent = 'Coupon applied: 20% off (NGO/education)'; msg.className='small text-success'; }
+      else if(!code){ coupon = {code:null,pct:0}; msg.textContent = ''; }
+      else { coupon = {code:null,pct:0}; msg.textContent = 'Invalid code for demo'; msg.className='small text-danger'; }
+    });
+
+    document.getElementById('calc').addEventListener('click', () => {
+      const plan = document.getElementById('plan').value;      // starter|growth
+      const billing = document.getElementById('billing').value; // monthly|yearly
+      const sites = +document.getElementById('sites').value || 0;
+      const units = +document.getElementById('units').value || 0;
+      const extraDevices = +document.getElementById('extraDevices').value || 0;
+      const extraSeats = +document.getElementById('extraSeats').value || 0;
+      const wantSSO = document.getElementById('addonSSO').checked;
+      const wantVPC = document.getElementById('addonVPC').checked;
+      const fx = +document.getElementById('fx').value || 0.00079;
+
+      const base = PLAN_PRICING[plan][billing === 'monthly' ? 'month' : 'year'] * (billing==='yearly' ? .85 : 1); // safeguard
+      const perSite = base 
+        + (extraDevices * ADDONS.device)
+        + (extraSeats * ADDONS.seat)
+        + (wantSSO ? ADDONS.sso : 0)
+        + (wantVPC ? ADDONS.vpc : 0);
+
+      const subtotal = perSite * sites;
+      const discount = subtotal * (coupon.pct/100);
+      const total = subtotal - discount;
+
+      const perSiteUsd = fmtUSD(perSite, fx);
+      const totalUsd = fmtUSD(total, fx);
+
+      const bullets = [
+        `Plan: <strong>${plan === 'starter' ? 'Starter' : 'Growth'}</strong>`,
+        `Billing: <strong>${billing === 'yearly' ? 'Yearly (−15%)' : 'Monthly'}</strong>`,
+        `Sites: <strong>${sites}</strong>`,
+        `Units/site: <strong>${units}</strong>`,
+        `Add‑ons: ${[ extraDevices?`${extraDevices} devices/site`:null, extraSeats?`${extraSeats} seats/site`:null, wantSSO?'SSO':null, wantVPC?'Private cloud/VPC':null ].filter(Boolean).join(', ') || 'None'}`
+      ].map(x=>`<li>${x}</li>`).join('');
+
+      const html = `
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded-xl">
+              <div class="small text-muted">Cost per site (${billing})</div>
+              <div class="h3 mb-0">${fmtRwf(perSite)} <span class="small text-muted">(${perSiteUsd})</span></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 border rounded-xl">
+              <div class="small text-muted">Subtotal (${sites} site${sites!==1?'s':''})</div>
+              <div class="h3 mb-0">${fmtRwf(subtotal)} <span class="small text-muted">(${totalUsd})</span></div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="p-3 border rounded-xl bg-light">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>Total due (${billing})</strong>
+                <div class="h3 mb-0">${fmtRwf(total)}</div>
+              </div>
+              ${coupon.pct ? `<div class='small text-success mt-1'>Coupon ${coupon.code}: −${coupon.pct}% applied</div>` : ''}
+            </div>
+          </div>
+          <div class="col-12">
+            <strong>Summary</strong>
+            <ul class="small text-muted mt-1 mb-0">${bullets}</ul>
+          </div>
+          <div class="col-12 small text-muted">
+            Notes: Taxes may apply. Yearly totals reflect a 15% discount vs. monthly. This is a non‑binding estimate; actual quotes may vary based on integrations and onboarding scope.
+          </div>
+        </div>`;
+      document.getElementById('out').innerHTML = html;
+    });
+
+    document.getElementById('print').addEventListener('click', () => window.print());
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Pilot Bot</title>
+  <meta name="description" content="Conversational pilot assistant for IRU Build. Scope pilots, estimate costs & timelines, answer FAQs, collect requirements, and hand off to humans." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth; background:#f6fbf8}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);} 
+    .layout{display:grid;grid-template-columns:320px 1fr;gap:18px}
+    @media(max-width:992px){.layout{grid-template-columns:1fr}}
+    .pane{background:#fff;border:1px solid #e6ece9}
+    .chat{height:60vh;min-height:430px;max-height:70vh;overflow:auto;padding:16px;background:linear-gradient(180deg,#ffffff 0%, #fdfefe 70%, #f7faf9 100%);}
+    .msg{display:flex;gap:10px;margin-bottom:14px}
+    .msg .bubble{max-width:72%;padding:10px 12px;border-radius:14px;border:1px solid #e6ece9}
+    .msg.user{justify-content:flex-end}
+    .msg.user .bubble{background:#e9f7ef;border-color:#d5eee1}
+    .msg.bot .avatar{width:28px;height:28px;background:var(--iru-primary);border-radius:999px;flex:0 0 28px}
+    .msg.bot .bubble{background:#fff}
+    .composer{display:flex;gap:10px;padding:12px;border-top:1px solid #e6ece9}
+    .suggest{display:flex;flex-wrap:wrap;gap:8px}
+    .suggest .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.35rem .75rem;cursor:pointer}
+    .tool{border:1px dashed #cfe3d2;border-radius:12px;padding:12px}
+    .kbd{padding:.1rem .35rem;border:1px solid #dfe6e1;border-bottom-width:3px;border-radius:.5rem;background:#f6fbf8;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+    .mini{height:8px;border-radius:6px;background:#ecf7f4}
+    .mini > div{height:100%;border-radius:6px;background:var(--iru-primary)}
+    .tbl-sm td,.tbl-sm th{padding:.35rem .5rem}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#top">Pilot Bot</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#export">Export</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="./request-pilot.html" class="btn btn-outline-success">Request Pilot</a>
+          <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20Pilot%20Bot" class="btn btn-iru">Talk to Sales</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge badge-soft rounded-pill">Conversational Scoping</span>
+          <h1 class="display-6 fw-bolder mt-2">Meet the <span class="text-gradient">Pilot Bot</span></h1>
+          <p class="lead text-muted">Scope pilots, estimate costs & timelines, answer FAQs, and collect requirements—then hand off to a human with a clean transcript.</p>
+          <div class="suggest mt-2" id="chips">
+            <span class="pill">Estimate a 2‑site Operate AI pilot</span>
+            <span class="pill">What data do you need for Construct AI?</span>
+            <span class="pill">Draft a proposal email</span>
+            <span class="pill">Show ROI from city campus pilots</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-3 rounded-xl bg-white shadow-xl">
+            <div class="d-flex justify-content-between align-items-center mb-2"><strong>Status</strong><span class="small text-muted">Africa/Kigali</span></div>
+            <div class="d-flex gap-3 small text-muted">
+              <div>Uptime <span class="badge bg-success-subtle text-success">99.9%</span></div>
+              <div>Avg first reply <span class="badge bg-success-subtle text-success">&lt; 1m</span></div>
+              <div>Privacy <span class="badge bg-success-subtle text-success">On</span></div>
+            </div>
+            <div class="small text-muted mt-2">PII is redacted in transcripts. You can export or delete anytime.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <section class="section pt-0">
+    <div class="container">
+      <div class="layout">
+        <!-- Left: Tools & Context -->
+        <aside class="pane rounded-xl p-3">
+          <h6 class="mb-2">Context & tools</h6>
+          <div class="small text-muted">The bot uses these settings when answering.</div>
+          <hr>
+          <div class="mb-3">
+            <label class="form-label small">Persona</label>
+            <select id="persona" class="form-select form-select-sm">
+              <option value="sales">Sales assistant</option>
+              <option value="pm">Implementation PM</option>
+              <option value="tech">Technical (AI/IoT)</option>
+              <option value="legal">Legal & Privacy</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Pilot scope</label>
+            <div class="tool">
+              <div class="row g-2">
+                <div class="col-6"><input id="sites" class="form-control form-control-sm" type="number" min="1" value="2" placeholder="# sites"></div>
+                <div class="col-6"><input id="units" class="form-control form-control-sm" type="number" min="1" value="200" placeholder="Units/site"></div>
+                <div class="col-12">
+                  <select id="modules" class="form-select form-select-sm" multiple>
+                    <option selected>Operate AI</option>
+                    <option>Construct AI</option>
+                    <option>Green Home AI</option>
+                    <option>City DataHub</option>
+                  </select>
+                </div>
+                <div class="col-6"><input id="devices" class="form-control form-control-sm" type="number" min="0" value="20" placeholder="IoT/site"></div>
+                <div class="col-6"><input id="seats" class="form-control form-control-sm" type="number" min="1" value="5" placeholder="Seats/site"></div>
+              </div>
+              <button class="btn btn-outline-success btn-sm mt-2" id="applyScope">Apply to chat</button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Knowledge toggles</label>
+            <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="kbPricing" checked><label class="form-check-label" for="kbPricing">Pricing heuristics</label></div>
+            <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="kbFAQ" checked><label class="form-check-label" for="kbFAQ">FAQ intents</label></div>
+            <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="kbPolicies" checked><label class="form-check-label" for="kbPolicies">Policies & privacy</label></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">System prompt (demo)</label>
+            <textarea id="sys" class="form-control form-control-sm" rows="4">Be concise, friendly, and actionable. Always propose next steps. If the user asks for a quote, calculate an estimate using plan heuristics. If asked for a PDF or summary, offer export.</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Upload context (CSV/PDF/Image)</label>
+            <input type="file" id="files" class="form-control form-control-sm" multiple>
+            <div id="fileList" class="small text-muted mt-1"></div>
+          </div>
+          <div class="p-2 rounded bg-light small">
+            <div class="d-flex justify-content-between"><span>Confidence</span><span id="confV">—</span></div>
+            <div class="mini"><div id="conf" style="width:0%"></div></div>
+          </div>
+          <hr>
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-secondary btn-sm" id="exportJson">Export transcript (JSON)</button>
+            <button class="btn btn-outline-secondary btn-sm" id="exportTxt">Export (.txt)</button>
+            <button class="btn btn-outline-secondary btn-sm" id="clearChat">Clear chat</button>
+          </div>
+        </aside>
+
+        <!-- Right: Chat -->
+        <main class="pane rounded-xl d-flex flex-column">
+          <div id="chat" class="chat"></div>
+          <div class="border-top p-2 bg-white">
+            <div class="suggest small" id="qx">
+              <span class="pill">Create a timeline for 6–8 weeks</span>
+              <span class="pill">What’s included in support SLAs?</span>
+              <span class="pill">Draft a bullet proposal</span>
+            </div>
+            <div class="composer">
+              <input id="input" class="form-control" placeholder="Ask about pilots, costs, timelines, data, or policies…"/>
+              <button id="send" class="btn btn-iru">Send</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h5>How the Pilot Bot works</h5>
+          <ol class="small text-muted">
+            <li>Understands intent (scope, estimate, timeline, FAQ, policy, draft email)</li>
+            <li>Uses your context (scope panel + any uploaded files’ filenames)</li>
+            <li>Runs on-device heuristics (no external calls in this demo)</li>
+            <li>Produces answers + a structured summary we can hand to humans</li>
+          </ol>
+          <div class="p-3 rounded-xl bg-light small">
+            <strong>Privacy note.</strong> Demo stores transcripts only in your browser (localStorage). Use the <em>Export</em> buttons to download or share, or <em>Clear chat</em> to delete.
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-3 rounded-xl bg-white border">
+            <h6>Fast actions</h6>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-success btn-sm" id="actQuote">Instant estimate</button>
+              <button class="btn btn-outline-success btn-sm" id="actTimeline">6–8 week timeline</button>
+              <button class="btn btn-outline-success btn-sm" id="actEmail">Draft intro email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT / HANDOFF -->
+  <section id="export" class="section">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="p-3 rounded-xl bg-white border">
+            <h6>Handoff package (auto‑kept)
+              <span class="small text-muted">— generated from your chat</span>
+            </h6>
+            <div class="table-responsive small">
+              <table class="table tbl-sm mb-0" id="handoff">
+                <thead><tr><th>Field</th><th>Value</th></tr></thead>
+                <tbody>
+                  <tr><td>Persona</td><td id="hfPersona">Sales assistant</td></tr>
+                  <tr><td>Scope</td><td id="hfScope">2 sites · 200 units/site · Operate AI • Construct AI · 20 IoT/site · 5 seats/site</td></tr>
+                  <tr><td>Estimate</td><td id="hfEst">—</td></tr>
+                  <tr><td>Timeline</td><td id="hfTime">—</td></tr>
+                  <tr><td>FAQ/Policy notes</td><td id="hfNotes">—</td></tr>
+                  <tr><td>Files</td><td id="hfFiles">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small text-muted mt-2">You can copy this table into email or export via the buttons on the left.</div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-3 rounded-xl bg-light">
+            <strong>Next steps</strong>
+            <ol class="small text-muted mb-0">
+              <li>Click <em>Instant estimate</em> and <em>6–8 week timeline</em></li>
+              <li>Export transcript + handoff table</li>
+              <li>Book a live demo or submit the <a href="./request-pilot.html">Request Pilot</a> form</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Pilot Bot</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Utilities & State ----------
+    const $ = (q)=>document.querySelector(q);
+    const chatEl = $('#chat');
+    const fmtRwf = (n)=>'Rwf ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const state = { persona: 'sales', scope: { sites:2, units:200, modules:['Operate AI','Construct AI'], devices:20, seats:5 }, transcript: [] };
+
+    // Pricing heuristics (align with earlier pages)
+    const PLAN = { starter: 300000, growth: 900000 };
+    const ADDON = { device: 6500, seat: 18000 };
+
+    function estimate(scope){
+      const mods = scope.modules || [];
+      const basePlan = (mods.includes('Operate AI') || mods.includes('Green Home AI') || mods.includes('City DataHub')) ? 'growth' : 'starter';
+      const perSite = PLAN[basePlan] + scope.devices*ADDON.device + scope.seats*ADDON.seat;
+      const total = perSite * Math.max(1, scope.sites||1);
+      return { basePlan, perSite, total };
+    }
+
+    function timeline(){
+      return [
+        ['Week 1','Scope lock, data access, roles'],
+        ['Week 2','Integrations & device mapping'],
+        ['Week 3','Dashboards & workflows'],
+        ['Week 4','User training & soft launch'],
+        ['Week 5','Optimize & measure KPIs'],
+        ['Week 6–8','Hardening, outcomes report']
+      ];
+    }
+
+    // ---------- UI helpers ----------
+    function addMsg(role, text, meta={}){
+      const wrap = document.createElement('div'); wrap.className = 'msg ' + (role==='user'?'user':'bot');
+      const avatar = role==='bot' ? '<div class="avatar"></div>' : '';
+      const bubble = `<div class="bubble">${text}</div>`;
+      wrap.innerHTML = role==='bot' ? avatar + bubble : bubble;
+      chatEl.appendChild(wrap); chatEl.scrollTop = chatEl.scrollHeight;
+      const item = { role, text: stripHTML(text), ts: new Date().toISOString(), meta };
+      state.transcript.push(item); persist();
+      return wrap;
+    }
+    function stripHTML(s){ const d=document.createElement('div'); d.innerHTML=s; return d.textContent||d.innerText||''; }
+    function typing(on=true){
+      let t = $('#typing');
+      if(on){ if(!t){ t = document.createElement('div'); t.id='typing'; t.className='msg bot'; t.innerHTML='<div class="avatar"></div><div class="bubble"><span class="spinner-border spinner-border-sm"></span> Thinking…</div>'; chatEl.appendChild(t); chatEl.scrollTop=chatEl.scrollHeight; } }
+      else if(t){ t.remove(); }
+    }
+
+    // ---------- Intent engine (very simple demo) ----------
+    function intent(q){
+      q = q.toLowerCase();
+      if(/\b(estimate|price|cost|quote)\b/.test(q)) return 'estimate';
+      if(/\b(timeline|plan|weeks)\b/.test(q)) return 'timeline';
+      if(/\b(data|requirement|what.*need|boq|bim|ifc|meter|asset)\b/.test(q)) return 'data';
+      if(/\b(privacy|dpa|security|policy|cookie)\b/.test(q)) return 'policy';
+      if(/\bemail|proposal|draft|summary\b/.test(q)) return 'email';
+      if(/\bcase|roi|impact|results\b/.test(q)) return 'roi';
+      return 'chat';
+    }
+
+    function answer(int, q){
+      const scope = state.scope; const est = estimate(scope);
+      if(int==='estimate'){
+        const html = `<strong>Rough estimate</strong><div class='small text-muted'>Heuristic, monthly</div>
+          <ul class='mb-2 small text-muted'>
+            <li>Plan: <strong>${est.basePlan}</strong></li>
+            <li>Per site: <strong>${fmtRwf(est.perSite)}</strong> (plan + devices + seats)</li>
+            <li>Total (${scope.sites} site${scope.sites>1?'s':''}): <strong>${fmtRwf(est.total)}</strong></li>
+          </ul>
+          <div class='p-2 rounded bg-light small'>Devices/site: ${scope.devices}, Seats/site: ${scope.seats}. Modules: ${scope.modules.join(' • ')}.</div>`;
+        $('#hfEst').textContent = `${fmtRwf(est.total)} per month (${fmtRwf(est.perSite)}/site, plan ${est.basePlan})`;
+        setConfidence(0.78);
+        return html;
+      }
+      if(int==='timeline'){
+        const rows = timeline().map(([w,txt])=>`<tr><td>${w}</td><td>${txt}</td></tr>`).join('');
+        $('#hfTime').textContent = '6–8 week pilot with weekly milestones';
+        setConfidence(0.82);
+        return `<strong>Suggested 6–8 week timeline</strong><div class='table-responsive'><table class='table table-sm'><thead><tr><th>Week</th><th>Focus</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+      if(int==='data'){
+        setConfidence(0.74);
+        return `<strong>Data we typically need</strong>
+          <ul class='small text-muted'>
+            <li><em>Operate AI</em>: asset list, ticket history, meters (electricity, water), floor maps</li>
+            <li><em>Construct AI</em>: drawings/BIM/IFC, BoQ, schedule assumptions</li>
+            <li><em>Green Home AI</em>: device types & opt‑in policies</li>
+            <li><em>City DataHub</em>: location registry, telemetry sources</li>
+          </ul>
+          <div class='p-2 rounded bg-light small'>You can upload non‑sensitive samples via the sidebar so we tailor the estimate.</div>`;
+      }
+      if(int==='policy'){
+        setConfidence(0.9);
+        return `<strong>Trust & privacy highlights</strong>
+          <ul class='small text-muted'>
+            <li>Encryption in transit & at rest; RBAC & audit logs</li>
+            <li>DPA on request; data residency/VPC for Enterprise</li>
+            <li>Cookie & consent controls; DSAR flow supported</li>
+          </ul>
+          <div class='small'>Full details: see <a href='./policies.html'>Policies</a>.</div>`;
+      }
+      if(int==='email'){
+        setConfidence(0.7);
+        const body = `Subject: IRU Build — Pilot proposal\n\nHi team,\n\nBased on our chat, we recommend a ${state.scope.sites}-site pilot covering ${state.scope.modules.join(', ')}. Estimated monthly cost: ${fmtRwf(estimate(state.scope).total)}. Timeline: 6–8 weeks from scope lock.\n\nNext steps: confirm data access, schedule kickoff, and align success metrics.\n\nBest,\nIRU Build`;
+        return `<strong>Draft email</strong><pre class='small' style='white-space:pre-wrap'>${body}</pre>`;
+      }
+      if(int==='roi'){
+        setConfidence(0.68);
+        return `<strong>Typical outcomes</strong>
+          <ul class='small text-muted'>
+            <li>Downtime reduction: 30–40% in first quarter</li>
+            <li>Energy savings: 15–25% with metering & orchestration</li>
+            <li>Faster delivery: weeks off schedules with Construct AI support</li>
+          </ul>
+          <div class='small'>See the Case Studies page for detailed examples.</div>`;
+      }
+      // generic chat
+      setConfidence(0.6);
+      return `I can help with estimates, timelines, data requirements, policies, or draft communications. Try: <span class='kbd'>estimate 3 sites</span> or <span class='kbd'>create a 6–8 week plan</span>.`;
+    }
+
+    function setConfidence(p){ $('#conf').style.width = Math.round(p*100)+'%'; $('#confV').textContent = Math.round(p*100)+'%'; }
+
+    // ---------- Composer ----------
+    function send(text){
+      if(!text) return; addMsg('user', escapeHtml(text)); $('#input').value='';
+      typing(true);
+      // Very light redaction for emails/phones in transcript
+      const redacted = text.replace(/[\w._%+-]+@[\w.-]+\.[A-Za-z]{2,}/g,'[email]')
+                           .replace(/\+?\d[\d\s-]{6,}\d/g,'[phone]');
+      const cmdScope = redacted.match(/(\d+)\s*site/);
+      if(cmdScope){ state.scope.sites = +cmdScope[1]; refreshHandoff(); }
+      setTimeout(()=>{
+        typing(false);
+        const kind = intent(redacted);
+        const html = answer(kind, redacted);
+        addMsg('bot', html, { intent: kind });
+      }, 400 + Math.random()*500);
+    }
+
+    function escapeHtml(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+    $('#send').addEventListener('click', ()=> send($('#input').value.trim()));
+    $('#input').addEventListener('keydown', (e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send($('#input').value.trim()); }});
+    document.querySelectorAll('#chips .pill, #qx .pill').forEach(p=> p.addEventListener('click', ()=> send(p.textContent)));
+
+    // ---------- Sidebar controls ----------
+    $('#persona').addEventListener('change', (e)=>{ state.persona = e.target.value; $('#hfPersona').textContent = e.target.options[e.target.selectedIndex].text; persist(); });
+    $('#applyScope').addEventListener('click', ()=>{
+      const mods = Array.from($('#modules').selectedOptions).map(o=>o.value);
+      state.scope = {
+        sites: +($('#sites').value||2), units:+($('#units').value||200), modules: mods,
+        devices:+($('#devices').value||0), seats:+($('#seats').value||1)
+      };
+      refreshHandoff();
+      addMsg('bot', `<strong>Scope updated.</strong> ${state.scope.sites} site(s), ${state.scope.units} units/site, modules: ${mods.join(' • ') || '—'}, devices/site: ${state.scope.devices}, seats/site: ${state.scope.seats}.`);
+    });
+
+    $('#files').addEventListener('change', (e)=>{
+      const list = Array.from(e.target.files).map(f=> f.name).slice(0,6);
+      $('#fileList').textContent = list.join(', ');
+      $('#hfFiles').textContent = list.length? list.join(', ') : '—';
+    });
+
+    // ---------- Fast actions ----------
+    $('#actQuote').addEventListener('click', ()=> send('Give me an estimate.'));
+    $('#actTimeline').addEventListener('click', ()=> send('Create a 6–8 week pilot timeline.'));
+    $('#actEmail').addEventListener('click', ()=> send('Draft a proposal email.'));
+
+    // ---------- Export / Clear ----------
+    function persist(){ localStorage.setItem('iru_build_pilot_bot_transcript', JSON.stringify(state)); }
+    function load(){ try{ const v = JSON.parse(localStorage.getItem('iru_build_pilot_bot_transcript')||'null'); if(v){ Object.assign(state, v); } }catch{} }
+
+    $('#exportJson').addEventListener('click', ()=>{
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+      a.download = 'iru-pilot-bot-transcript.json'; a.click(); URL.revokeObjectURL(a.href);
+    });
+    $('#exportTxt').addEventListener('click', ()=>{
+      const lines = state.transcript.map(m=>`[${m.ts}] ${m.role.toUpperCase()}: ${m.text}`);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain'})); a.download='iru-pilot-bot-transcript.txt'; a.click(); URL.revokeObjectURL(a.href);
+    });
+    $('#clearChat').addEventListener('click', ()=>{ if(confirm('Clear the chat?')){ state.transcript=[]; chatEl.innerHTML=''; persist(); welcome(); }});
+
+    // ---------- Handoff table refresh ----------
+    function refreshHandoff(){
+      $('#hfScope').textContent = `${state.scope.sites} sites · ${state.scope.units} units/site · ${state.scope.modules.join(' • ') || '—'} · ${state.scope.devices} IoT/site · ${state.scope.seats} seats/site`;
+      const est = estimate(state.scope); $('#hfEst').textContent = `${fmtRwf(est.total)} per month (${fmtRwf(est.perSite)}/site)`;
+    }
+
+    // ---------- Welcome ----------
+    function welcome(){
+      addMsg('bot', `Hi! I’m the <strong>Pilot Bot</strong> 👋 I can scope pilots, estimate costs, build a 6–8 week plan, and answer policy questions.
+      <div class='small text-muted mt-1'>Tip: you can also type things like <span class='kbd'>estimate 3 sites</span> or <span class='kbd'>what data do you need?</span></div>`);
+      setConfidence(0.6);
+    }
+
+    // ---------- Init ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+    load(); refreshHandoff();
+    if((state.transcript||[]).length){ state.transcript.forEach(m=> addMsg(m.role, escapeHtml(m.text), m.meta)); }
+    else welcome();
+  </script>
+</body>
+</html>

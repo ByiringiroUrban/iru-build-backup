@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — About Us</title>
+  <meta name="description" content="About IRU Build: mission, team, values, sustainability, governance, timeline, careers, partners, and press kit." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);}    
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .value-card,.stat-card,.bio-card,.milestone{border:1px solid #e6ece9}
+    .value-card:hover,.bio-card:hover{box-shadow:0 14px 32px rgba(0,0,0,.08);transform:translateY(-2px)}
+    .stat{font-weight:800;font-size:2.2rem}
+    .progress{height:8px}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:992px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+    .logo-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    .logo-wall .logo{height:40px;border-radius:10px;background:#f2f7f4;border:1px solid #e6ece9}
+    .map{height:260px;border:1px solid #e6ece9;border-radius:1rem;background:repeating-linear-gradient(45deg,#f3f7f5,#f3f7f5 10px,#eef5f1 10px,#eef5f1 20px)}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .table-sm td,.table-sm th{padding:.45rem .6rem}
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#topnav" data-bs-smooth-scroll="true" tabindex="0">
+  <!-- NAV -->
+  <nav id="topnav" class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#values">Values</a></li>
+          <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timeline">Timeline</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sustainability">Sustainability</a></li>
+          <li class="nav-item"><a class="nav-link" href="#careers">Careers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#press">Press</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="#careers" class="btn btn-outline-success">We’re hiring</a>
+          <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20About%20Us%20Contact" class="btn btn-iru">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="about" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft rounded-pill">Real Estate & Smart Cities</span>
+          <h1 class="display-5 fw-bolder mt-2">Designing <span class="text-gradient">Tomorrow’s Spaces</span></h1>
+          <p class="lead text-muted">IRU Build applies AI to construction planning, property operations, and green smart homes—helping teams deliver faster, run leaner, and live better.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="pill">Construct AI</span>
+            <span class="pill">Operate AI</span>
+            <span class="pill">Green Home AI</span>
+            <span class="pill">City DataHub</span>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-xl bg-white shadow-xl">
+            <h6 class="mb-2">At a glance</h6>
+            <div class="grid grid-3">
+              <div class="text-center stat-card rounded-xl p-3">
+                <div class="stat" data-kpi="40">0%</div>
+                <div class="small text-muted">Downtime reduction</div>
+              </div>
+              <div class="text-center stat-card rounded-xl p-3">
+                <div class="stat" data-kpi="25">0%</div>
+                <div class="small text-muted">Energy savings</div>
+              </div>
+              <div class="text-center stat-card rounded-xl p-3">
+                <div class="stat" data-kpi="6">0–0</div>
+                <div class="small text-muted">Week pilot</div>
+              </div>
+            </div>
+            <div class="small text-muted mt-2">Typical outcomes from pilots; see Case Studies for details.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VALUES -->
+  <section id="values" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Principles</span>
+        <h2 class="fw-bold mt-2">What we stand for</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="value-card rounded-xl p-4 h-100">
+            <h6>User‑first outcomes</h6>
+            <p class="small text-muted mb-0">We measure success by tenant comfort, task closure, and developer delivery—real results over vanity metrics.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="value-card rounded-xl p-4 h-100">
+            <h6>Privacy by design</h6>
+            <p class="small text-muted mb-0">Least‑privilege access, encryption, and clear data controls. Enterprise SSO & VPC available.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="value-card rounded-xl p-4 h-100">
+            <h6>Sustainability</h6>
+            <p class="small text-muted mb-0">We optimize energy and materials to reduce emissions without compromising comfort or cost.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="value-card rounded-xl p-4 h-100">
+            <h6>Partner ecosystem</h6>
+            <p class="small text-muted mb-0">We work with contractors, OEMs, and cities—open APIs and fair integrations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Team</span>
+        <h2 class="fw-bold mt-2">Leadership</h2>
+        <p class="text-muted">A multi‑disciplinary team across construction, operations, data, and product.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="bio-card rounded-xl p-3 h-100">
+            <img class="w-100 rounded-xl" src="https://images.unsplash.com/photo-1554744512-d6c603f27c53?q=80&w=1200&auto=format&fit=crop" alt="Leader" style="height:180px;object-fit:cover">
+            <h6 class="mt-3 mb-0">A. Founder</h6>
+            <div class="small text-muted">CEO • Product & Strategy</div>
+            <button class="btn btn-outline-success btn-sm mt-2" data-bio='{"name":"A. Founder","role":"CEO","blurb":"Built platforms across real estate and energy. Obsessed with practical AI that moves KPIs.","links":["LinkedIn","Email"]}'>Read bio</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="bio-card rounded-xl p-3 h-100">
+            <img class="w-100 rounded-xl" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=1200&auto=format&fit=crop" alt="Leader" style="height:180px;object-fit:cover">
+            <h6 class="mt-3 mb-0">B. Build</h6>
+            <div class="small text-muted">Head of Delivery • Projects</div>
+            <button class="btn btn-outline-success btn-sm mt-2" data-bio='{"name":"B. Build","role":"Head of Delivery","blurb":"15+ years delivering complex developments and retrofits.","links":["LinkedIn"]}'>Read bio</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="bio-card rounded-xl p-3 h-100">
+            <img class="w-100 rounded-xl" src="https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=1200&auto=format&fit=crop" alt="Leader" style="height:180px;object-fit:cover">
+            <h6 class="mt-3 mb-0">C. Data</h6>
+            <div class="small text-muted">Head of Data • AI & IoT</div>
+            <button class="btn btn-outline-success btn-sm mt-2" data-bio='{"name":"C. Data","role":"Head of Data","blurb":"From sensors to dashboards—turning signals into savings.","links":["GitHub","LinkedIn"]}'>Read bio</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="bio-card rounded-xl p-3 h-100">
+            <img class="w-100 rounded-xl" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Leader" style="height:180px;object-fit:cover">
+            <h6 class="mt-3 mb-0">D. Ops</h6>
+            <div class="small text-muted">Head of Operations • Support</div>
+            <button class="btn btn-outline-success btn-sm mt-2" data-bio='{"name":"D. Ops","role":"Head of Operations","blurb":"Customer‑first operations, SLAs, and smooth rollouts.","links":["Email"]}'>Read bio</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3 bg-white border mt-4 small text-muted">
+        Advisors & collaborators: architects, energy engineers, and city partners across the region.
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Journey</span>
+        <h2 class="fw-bold mt-2">Our story</h2>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="p-4 rounded-xl bg-white border h-100">
+            <div class="milestone rounded-xl p-3 mb-2"><strong>2022 — Idea to prototype</strong><div class="small text-muted">Early pilots across operations and planning with friendly customers.</div></div>
+            <div class="milestone rounded-xl p-3 mb-2"><strong>2023 — First outcomes</strong><div class="small text-muted">Predictive maintenance & energy orchestration delivered measurable ROI.</div></div>
+            <div class="milestone rounded-xl p-3 mb-2"><strong>2024 — Platform</strong><div class="small text-muted">Modular product lines: Construct AI, Operate AI, Green Home AI, City DataHub.</div></div>
+            <div class="milestone rounded-xl p-3"><strong>2025 — Scale</strong><div class="small text-muted">Multi‑site rollouts and deeper ecosystem integrations.</div></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-light h-100">
+            <strong>Recognition</strong>
+            <ul class="small text-muted mt-2 mb-0">
+              <li>Featured at industry events (placeholders)</li>
+              <li>Partner pilots with leading estates & campuses</li>
+              <li>Commitment to responsible AI & open standards</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY & TRUST -->
+  <section id="sustainability" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Impact & Trust</span>
+        <h2 class="fw-bold mt-2">Sustainability, privacy & governance</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="p-4 rounded-xl bg-white border h-100">
+            <h6 class="mb-2">Sustainability goals</h6>
+            <div class="small text-muted">Targets by 2026 (illustrative)</div>
+            <div class="mt-3">
+              <div class="d-flex justify-content-between small"><span>Energy saved across deployments</span><span id="g1v">0%</span></div>
+              <div class="progress mb-3"><div id="g1" class="progress-bar bg-success" style="width:0%"></div></div>
+              <div class="d-flex justify-content-between small"><span>Materials waste avoided</span><span id="g2v">0%</span></div>
+              <div class="progress mb-3"><div id="g2" class="progress-bar bg-success" style="width:0%"></div></div>
+              <div class="d-flex justify-content-between small"><span>Renewables adoption at sites</span><span id="g3v">0%</span></div>
+              <div class="progress"><div id="g3" class="progress-bar bg-success" style="width:0%"></div></div>
+            </div>
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+              <a class="btn btn-outline-success btn-sm" href="#">Download ESG overview (PDF)</a>
+              <a class="btn btn-outline-success btn-sm" href="#">Read Responsible AI note</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-4 rounded-xl bg-white border h-100">
+            <h6 class="mb-2">Privacy & governance</h6>
+            <ul class="small text-muted mb-3">
+              <li>Encryption in transit & at rest (TLS/AES‑256)</li>
+              <li>Role‑based access (RBAC) and audit logging</li>
+              <li>SSO/SAML & SCIM (Enterprise)</li>
+              <li>Private cloud/VPC & data residency options</li>
+              <li>DPA and NDAs available on request</li>
+            </ul>
+            <div class="grid grid-4">
+              <div class="p-3 rounded-xl bg-light text-center small">Security</div>
+              <div class="p-3 rounded-xl bg-light text-center small">Privacy</div>
+              <div class="p-3 rounded-xl bg-light text-center small">Compliance</div>
+              <div class="p-3 rounded-xl bg-light text-center small">Ethics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3 bg-white border mt-4">
+        <strong>Partners</strong>
+        <div class="logo-wall mt-2">
+          <div class="logo"></div><div class="logo"></div><div class="logo"></div><div class="logo"></div><div class="logo"></div><div class="logo"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICES & CONTACT -->
+  <section id="offices" class="section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="map"></div>
+          <div class="small text-muted mt-2">HQ: Kigali, Rwanda • Remote‑friendly across timezones</div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-light h-100">
+            <h6>Get in touch</h6>
+            <p class="small text-muted mb-2">Looking to collaborate or run a pilot? We’d love to hear from you.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="mailto:build@irubusinessgroup.com?subject=Hello%20IRU%20Build" class="btn btn-iru">Email us</a>
+              <a href="./request-pilot.html" class="btn btn-outline-success">Request a pilot</a>
+              <a href="./contact.html" class="btn btn-outline-success">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREERS -->
+  <section id="careers" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Careers</span>
+        <h2 class="fw-bold mt-2">Build with us</h2>
+        <p class="text-muted">We’re a learning culture—ship value, respect users, and grow together.</p>
+      </div>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <div class="grid">
+            <div class="p-4 rounded-xl bg-white border">
+              <div class="d-flex justify-content-between"><strong>Senior Frontend Engineer</strong><span class="small text-muted">Remote • Full‑time</span></div>
+              <div class="small text-muted">React/TypeScript, data viz, performance. Bonus: maps/IoT.</div>
+              <a href="mailto:build@irubusinessgroup.com?subject=Frontend%20Engineer%20—%20IRU%20Build" class="btn btn-outline-success btn-sm mt-2">Apply</a>
+            </div>
+            <div class="p-4 rounded-xl bg-white border">
+              <div class="d-flex justify-content-between"><strong>Data/ML Engineer</strong><span class="small text-muted">Hybrid • Full‑time</span></div>
+              <div class="small text-muted">Pipelines, forecasting, optimization. Bonus: BIM/IFC experience.</div>
+              <a href="mailto:build@irubusinessgroup.com?subject=Data%20ML%20Engineer%20—%20IRU%20Build" class="btn btn-outline-success btn-sm mt-2">Apply</a>
+            </div>
+            <div class="p-4 rounded-xl bg-white border">
+              <div class="d-flex justify-content-between"><strong>Implementation Specialist</strong><span class="small text-muted">Kigali • Full‑time</span></div>
+              <div class="small text-muted">Customer onboarding, training, and success metrics.</div>
+              <a href="mailto:build@irubusinessgroup.com?subject=Implementation%20Specialist%20—%20IRU%20Build" class="btn btn-outline-success btn-sm mt-2">Apply</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-white border h-100">
+            <h6 class="mb-2">Life at IRU Build</h6>
+            <ul class="small text-muted mb-3">
+              <li>Flexible, inclusive, and mission‑driven</li>
+              <li>Growth budget for learning and certifications</li>
+              <li>Impactful work with measurable outcomes</li>
+            </ul>
+            <div class="p-3 rounded-xl bg-light">
+              <strong>Join our newsletter</strong>
+              <div class="input-group mt-2">
+                <input id="nl" class="form-control" placeholder="Work email">
+                <button id="nlBtn" class="btn btn-iru">Subscribe</button>
+              </div>
+              <div id="nlMsg" class="small text-muted mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS KIT -->
+  <section id="press" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Press</span>
+        <h2 class="fw-bold mt-2">Press kit & assets</h2>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="p-4 rounded-xl bg-white border h-100">
+            <h6>Brand assets</h6>
+            <p class="small text-muted">Download our logo pack, brand colors, and a short company overview.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#" class="btn btn-outline-success">Logo pack (ZIP)</a>
+              <a href="#" class="btn btn-outline-success">Brand guide (PDF)</a>
+              <a href="#" class="btn btn-outline-success">Company one‑pager (PDF)</a>
+            </div>
+            <hr>
+            <h6>Boilerplate</h6>
+            <p class="small text-muted mb-0">IRU Build applies AI to construction planning, property operations, and green smart homes. Our modular platform helps teams deliver faster, run leaner, and live better—across estates, campuses, and city pilots.</p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="p-4 rounded-xl bg-light h-100">
+            <h6>Media inquiries</h6>
+            <p class="small text-muted">Need quotes, logos, or demos?</p>
+            <a href="mailto:build@irubusinessgroup.com?subject=Press%20Inquiry%20—%20IRU%20Build" class="btn btn-iru">Email press</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — About</div>
+      <a href="#about" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal fade" id="bioModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-xl">
+        <div class="modal-header">
+          <h6 class="modal-title">Team Bio</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <strong id="bioName">—</strong>
+            <span class="badge bg-success-subtle text-success" id="bioRole">—</span>
+          </div>
+          <div id="bioBlurb" class="small text-muted">—</div>
+          <div id="bioLinks" class="d-flex gap-2 mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // KPI counters
+    const stats = document.querySelectorAll('.stat');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const el = e.target; const target = parseFloat(el.dataset.kpi);
+          let i = 0; const step = Math.max(1, Math.ceil(target/60));
+          const suffix = el.textContent.includes('%') ? '%' : (el.textContent.includes('–')? '–' : '');
+          const id = setInterval(()=>{ i+=step; if(i>=target){ i=target; clearInterval(id);} el.textContent = suffix==='–' ? `4–${i}` : `${i}${suffix}`; }, 16);
+          io.unobserve(el);
+        }
+      })
+    }, {threshold:.6});
+    stats.forEach(s=> io.observe(s));
+
+    // Bio modal
+    document.querySelectorAll('[data-bio]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        try{ const data = JSON.parse(b.getAttribute('data-bio')); 
+          document.getElementById('bioName').textContent = data.name; 
+          document.getElementById('bioRole').textContent = data.role; 
+          document.getElementById('bioBlurb').textContent = data.blurb;
+          const c = document.getElementById('bioLinks'); c.innerHTML='';
+          (data.links||[]).forEach(t=>{ const a = document.createElement('a'); a.href='#'; a.textContent=t; a.className='btn btn-outline-success btn-sm'; c.appendChild(a); });
+          new bootstrap.Modal(document.getElementById('bioModal')).show();
+        }catch{}
+      })
+    });
+
+    // Sustainability progress when visible
+    const goals = [ ['g1', 'g1v', 62], ['g2','g2v', 40], ['g3','g3v', 55] ];
+    const igoals = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ goals.forEach(([bar,lab,val])=>{ const el = document.getElementById(bar); const lb = document.getElementById(lab); let i=0; const id=setInterval(()=>{ i++; el.style.width=i+'%'; lb.textContent=i+'%'; if(i>=val) clearInterval(id); }, 12); }); igoals.disconnect(); }
+      })
+    }, {threshold:.5});
+    igoals.observe(document.getElementById('sustainability'));
+
+    // Newsletter
+    document.getElementById('nlBtn').addEventListener('click', ()=>{
+      const f = document.getElementById('nl');
+      const v = (f.value||'').trim();
+      const ok = /.+@.+\..+/.test(v);
+      document.getElementById('nlMsg').textContent = ok ? 'Thanks! You\'re on the list.' : 'Please enter a valid email.';
+      if(ok){ localStorage.setItem('iru_build_newsletter', v); f.value=''; }
+    });
+  </script>
+</body>
+</html>

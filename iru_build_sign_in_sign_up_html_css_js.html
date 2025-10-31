@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Sign In & Sign Up</title>
+  <meta name="description" content="Secure authentication for IRU Build. Email + password, magic link, and optional 2FA. Modern, accessible, and privacy‑first." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth; background:#f6fbf8}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);} 
+    .auth-card{border:1px solid #e6ece9}
+    .auth-card .nav-pills .nav-link{border-radius:999px}
+    .field-icon{cursor:pointer; user-select:none}
+    .meter{height:8px;background:#ecf7f4;border-radius:999px;overflow:hidden}
+    .meter>div{height:100%;width:0%;background:var(--iru-primary);transition:width .2s ease}
+    .tiny{font-size:.825rem}
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.35rem .75rem;display:inline-flex;gap:.4rem;align-items:center}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .otp{letter-spacing:.35em;text-align:center}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <div class="d-flex gap-2">
+        <a href="./policies.html" class="btn btn-outline-success btn-sm">Policies</a>
+        <a href="./contact.html" class="btn btn-iru btn-sm">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="badge bg-success-subtle text-success rounded-pill">Secure Access</span>
+          <h1 class="display-6 fw-bolder mt-2">Sign in & <span class="text-gradient">Create account</span></h1>
+          <p class="lead text-muted">Modern authentication built for teams. Password, magic link, and optional 2‑factor—privacy first, friction low.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="pill">SSO (Enterprise)</span>
+            <span class="pill">2FA</span>
+            <span class="pill">Magic link</span>
+            <span class="pill">Password policy</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="auth-card rounded-xl bg-white shadow-xl p-3 p-md-4">
+            <!-- Tabs -->
+            <ul class="nav nav-pills mb-3" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="signin-tab" data-bs-toggle="pill" data-bs-target="#signin" type="button" role="tab">Sign in</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup" type="button" role="tab">Sign up</button>
+              </li>
+            </ul>
+            <div class="tab-content" id="authTabsContent">
+              <!-- SIGN IN -->
+              <div class="tab-pane fade show active" id="signin" role="tabpanel">
+                <form id="formSignIn" class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input id="siEmail" type="email" class="form-control" autocomplete="username" required>
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label d-flex justify-content-between align-items-center">Password <span class="tiny text-muted">or <a href="#" id="useMagic">use magic link</a></span></label>
+                    <div class="input-group">
+                      <input id="siPass" type="password" class="form-control" autocomplete="current-password" minlength="8" required>
+                      <button class="btn btn-outline-secondary field-icon" type="button" data-target="siPass">Show</button>
+                    </div>
+                    <div class="invalid-feedback">Password required (min 8).</div>
+                    <div class="form-text"><a href="#" id="forgot">Forgot password?</a></div>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="remember"><label class="form-check-label" for="remember">Remember me</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="want2FA"><label class="form-check-label" for="want2FA">Use 2FA (demo)</label></div>
+                  </div>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-iru" type="submit">Sign in</button>
+                    <button class="btn btn-outline-success" id="demoLogin" type="button">Sign in as demo</button>
+                  </div>
+                  <div class="text-center tiny text-muted mt-2">By signing in you agree to our <a href="./policies.html#terms">Terms</a> and <a href="./policies.html#privacy">Privacy</a>.</div>
+                </form>
+
+                <!-- Magic link form (hidden by default) -->
+                <form id="formMagic" class="d-none" novalidate>
+                  <div class="mb-3">
+                    <label class="form-label">Work email</label>
+                    <input id="mlEmail" type="email" class="form-control" placeholder="name@company.com" required>
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                  </div>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-iru" type="submit">Send magic link</button>
+                    <button class="btn btn-outline-secondary" id="backToPassword" type="button">Back to password</button>
+                  </div>
+                  <div class="form-text tiny">We’ll email a one‑time sign‑in link. For demo we just show a success notice.</div>
+                </form>
+              </div>
+
+              <!-- SIGN UP -->
+              <div class="tab-pane fade" id="signup" role="tabpanel">
+                <form id="formSignUp" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Full name</label>
+                      <input id="suName" class="form-control" autocomplete="name" required>
+                      <div class="invalid-feedback">Name required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Organization</label>
+                      <input id="suOrg" class="form-control" autocomplete="organization" required>
+                      <div class="invalid-feedback">Organization required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Work email</label>
+                      <input id="suEmail" type="email" class="form-control" autocomplete="email" required>
+                      <div class="invalid-feedback">Valid email required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Role</label>
+                      <select id="suRole" class="form-select" required>
+                        <option value="" disabled selected>Choose…</option>
+                        <option>Developer / Contractor</option>
+                        <option>Property / Facilities</option>
+                        <option>Estate / HOA</option>
+                        <option>City / Campus</option>
+                      </select>
+                      <div class="invalid-feedback">Select a role.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Password</label>
+                      <div class="input-group">
+                        <input id="suPass" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+                        <button class="btn btn-outline-secondary field-icon" type="button" data-target="suPass">Show</button>
+                      </div>
+                      <div class="meter mt-2" aria-hidden="true"><div id="pwStrength"></div></div>
+                      <div id="pwLabel" class="form-text tiny">Use 8+ chars with upper/lower, number, and symbol.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Confirm password</label>
+                      <input id="suPass2" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+                      <div class="invalid-feedback">Passwords must match.</div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="suAgree" required>
+                        <label class="form-check-label" for="suAgree">I agree to the <a href="./policies.html#terms">Terms</a> and <a href="./policies.html#privacy">Privacy</a>.</label>
+                        <div class="invalid-feedback">Required.</div>
+                      </div>
+                    </div>
+                    <div class="col-12 d-grid">
+                      <button class="btn btn-iru" type="submit">Create account</button>
+                    </div>
+                  </div>
+                </form>
+                <div id="verifyBanner" class="alert alert-info rounded-4 mt-3 d-none">Verification email sent (demo). Click the link in your inbox to activate your account.</div>
+              </div>
+            </div>
+
+            <hr class="my-3">
+            <!-- Social / SSO placeholders -->
+            <div class="row g-2 align-items-center">
+              <div class="col-md-4"><span class="tiny text-muted">Or continue with</span></div>
+              <div class="col-md-8 d-flex gap-2 flex-wrap">
+                <button class="btn btn-outline-secondary btn-sm" disabled>Google</button>
+                <button class="btn btn-outline-secondary btn-sm" disabled>Microsoft</button>
+                <button class="btn btn-outline-secondary btn-sm" disabled>Apple</button>
+                <a href="#" class="btn btn-outline-success btn-sm disabled" title="Enterprise">SSO/SAML</a>
+              </div>
+            </div>
+          </div>
+          <div class="tiny text-muted mt-2">Having trouble? <a href="./contact.html">Contact support</a>. Need access? <a href="./request-pilot.html">Request a pilot</a>.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TRUST & HELP -->
+  <section class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="p-3 rounded-xl bg-white auth-card">
+            <h6>Security & Privacy</h6>
+            <ul class="tiny text-muted mb-0">
+              <li>Passwords hashed server‑side; TLS in transit</li>
+              <li>2FA supported (TOTP/SMS/Email). Recovery codes available</li>
+              <li>Data residency & SSO for Enterprise</li>
+              <li>See <a href="./policies.html#security">Security</a> and <a href="./policies.html#privacy">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="p-3 rounded-xl bg-white auth-card">
+            <h6>Password tips</h6>
+            <ul class="tiny text-muted mb-0">
+              <li>Use a passphrase (e.g., 3–4 words + separators)</li>
+              <li>Enable 2FA; store recovery codes safely</li>
+              <li>Unique passwords per service</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Access</div>
+      <a href="#" class="link-light" id="themeToggle">Toggle theme</a>
+    </div>
+  </footer>
+
+  <!-- 2FA Modal -->
+  <div class="modal fade" id="twoFAModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-xl">
+        <div class="modal-header">
+          <h6 class="modal-title">Two‑factor verification</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="tiny text-muted">Enter the 6‑digit code from your authenticator app or email. (Demo code: <strong>123456</strong>)</p>
+          <input id="otp" class="form-control otp" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="••••••">
+          <div id="otpMsg" class="tiny text-muted mt-2" aria-live="polite"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="otpVerify" class="btn btn-iru">Verify</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Action completed.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Utilities ----------
+    const $ = (q)=>document.querySelector(q);
+    const toast = new bootstrap.Toast(document.getElementById('toast'));
+    const showToast = (msg, ok=true)=>{ const el=$('#toast'); el.classList.toggle('text-bg-success', ok); el.classList.toggle('text-bg-danger', !ok); $('#toastBody').textContent=msg; toast.show(); };
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (demo)
+    const themeToggle = $('#themeToggle');
+    themeToggle.addEventListener('click', (e)=>{ e.preventDefault(); document.body.classList.toggle('bg-dark'); document.body.classList.toggle('text-white'); });
+
+    // Seed a demo user
+    const DEMO = { name:'Demo User', org:'IRU Build', email:'demo@iru.build', role:'Property / Facilities', password:'Demo1234!' };
+    function getUsers(){ try{return JSON.parse(localStorage.getItem('iru_auth_users')||'[]');}catch{return [];} }
+    function setUsers(u){ localStorage.setItem('iru_auth_users', JSON.stringify(u)); }
+    (function seed(){ const u=getUsers(); if(!u.find(x=>x.email===DEMO.email)){ u.push(DEMO); setUsers(u); } })();
+
+    // Password show/hide
+    document.querySelectorAll('.field-icon').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ const id=btn.getAttribute('data-target'); const input=document.getElementById(id); const isPw=input.type==='password'; input.type=isPw?'text':'password'; btn.textContent=isPw?'Hide':'Show'; });
+    });
+
+    // Tabs reset state
+    const authTabs = document.getElementById('authTabs');
+    authTabs.addEventListener('shown.bs.tab', (e)=>{ if(e.target.id==='signin-tab'){ document.getElementById('formMagic').classList.add('d-none'); document.getElementById('formSignIn').classList.remove('d-none'); } });
+
+    // Magic link toggle
+    document.getElementById('useMagic').addEventListener('click', (e)=>{e.preventDefault(); document.getElementById('formSignIn').classList.add('d-none'); document.getElementById('formMagic').classList.remove('d-none'); $('#mlEmail').focus();});
+    document.getElementById('backToPassword').addEventListener('click', ()=>{ document.getElementById('formMagic').classList.add('d-none'); document.getElementById('formSignIn').classList.remove('d-none'); });
+
+    // Magic link submit (demo)
+    document.getElementById('formMagic').addEventListener('submit', (e)=>{
+      e.preventDefault(); const email=$('#mlEmail'); if(!email.checkValidity()){ email.classList.add('is-invalid'); return; }
+      showToast('Magic link sent to '+email.value+'. (Demo)');
+      email.value='';
+    });
+
+    // Forgot password (demo)
+    document.getElementById('forgot').addEventListener('click', (e)=>{e.preventDefault(); const email=$('#siEmail').value||'your email'; showToast('Reset link sent to '+email+'. (Demo)');});
+
+    // Sign in handling with simple lockout
+    let attempts = 0; let lockedUntil = 0;
+    document.getElementById('formSignIn').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const now=Date.now(); if(lockedUntil>now){ return showToast('Too many attempts. Try again in '+Math.ceil((lockedUntil-now)/1000)+'s.', false); }
+      const email=$('#siEmail'); const pass=$('#siPass');
+      if(!email.checkValidity() || !pass.checkValidity()){ email.classList.add('is-invalid'); pass.classList.add('is-invalid'); return; }
+      const user=getUsers().find(u=>u.email.toLowerCase()===email.value.toLowerCase());
+      if(!user || user.password!==pass.value){ attempts++; showToast('Invalid credentials.', false); if(attempts>=5){ lockedUntil=now+30000; attempts=0; } return; }
+      // 2FA flow (demo)
+      if($('#want2FA').checked){ new bootstrap.Modal('#twoFAModal').show(); return; }
+      completeLogin(user, $('#remember').checked);
+    });
+
+    document.getElementById('otpVerify').addEventListener('click', ()=>{
+      const code=$('#otp').value.trim();
+      if(code==='123456'){ const email=$('#siEmail').value; const user=getUsers().find(u=>u.email.toLowerCase()===email.toLowerCase()); completeLogin(user, $('#remember').checked); bootstrap.Modal.getInstance(document.getElementById('twoFAModal')).hide(); $('#otp').value=''; $('#otpMsg').textContent=''; }
+      else { $('#otpMsg').textContent='Invalid code.'; showToast('Invalid 2FA code.', false); }
+    });
+
+    function completeLogin(user, remember){
+      localStorage.setItem('iru_auth_session', JSON.stringify({ email:user.email, name:user.name, ts:Date.now(), remember }));
+      showToast('Welcome back, '+user.name+'!');
+      // Redirect (demo): in production, navigate post‑auth
+      setTimeout(()=>{ window.location.href = './index.html'; }, 800);
+    }
+
+    // Demo sign in
+    document.getElementById('demoLogin').addEventListener('click', ()=>{ $('#siEmail').value=DEMO.email; $('#siPass').value=DEMO.password; $('#want2FA').checked=false; document.getElementById('formSignIn').dispatchEvent(new Event('submit', {cancelable:true})); });
+
+    // Sign up handling
+    const pwStrength=$('#pwStrength'); const pwLabel=$('#pwLabel');
+    function scorePassword(p){
+      let s=0; if(!p) return 0; const sets=[/[a-z]/,/[A-Z]/,/\d/,/[^\w\s]/];
+      s += Math.min(6, Math.floor(p.length/2));
+      sets.forEach(rx=>{ if(rx.test(p)) s+=2; });
+      if(/(.)\1{2,}/.test(p)) s-=2; // penalize repeats
+      return Math.max(0, Math.min(10, s));
+    }
+    function renderStrength(p){
+      const sc=scorePassword(p); const pct=sc*10; pwStrength.style.width=pct+'%';
+      let txt='Weak'; if(sc>=3) txt='Fair'; if(sc>=6) txt='Good'; if(sc>=8) txt='Strong';
+      pwLabel.textContent = (p?('Strength: '+txt):'Use 8+ chars with upper/lower, number, and symbol.');
+    }
+    $('#suPass').addEventListener('input', (e)=> renderStrength(e.target.value));
+
+    document.getElementById('formSignUp').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name=$('#suName'), org=$('#suOrg'), email=$('#suEmail'), role=$('#suRole'), p1=$('#suPass'), p2=$('#suPass2'), agree=$('#suAgree');
+      const fields=[name,org,email,role,p1,p2,agree];
+      let ok=true; fields.forEach(f=>{ if(f.type==='checkbox'){ if(!f.checked){ ok=false; f.classList.add('is-invalid'); } else f.classList.remove('is-invalid'); } else if(!f.checkValidity()){ ok=false; f.classList.add('is-invalid'); } else f.classList.remove('is-invalid'); });
+      if(p1.value!==p2.value){ ok=false; p2.classList.add('is-invalid'); }
+      if(!ok) return;
+      const users=getUsers(); if(users.find(u=>u.email.toLowerCase()===email.value.toLowerCase())){ showToast('Account already exists for this email.', false); return; }
+      users.push({ name:name.value, org:org.value, email:email.value.toLowerCase(), role:role.value, password:p1.value, verified:false }); setUsers(users);
+      showToast('Account created. Check your email to verify. (Demo)');
+      document.getElementById('verifyBanner').classList.remove('d-none');
+      // Optionally auto‑switch to Sign in
+      const tab = new bootstrap.Tab(document.querySelector('#signin-tab')); tab.show();
+      $('#siEmail').value = email.value; $('#siPass').focus();
+      e.target.reset(); renderStrength('');
+    });
+
+    // Basic form validation styling
+    document.querySelectorAll('.needs-validation').forEach(form=>{
+      form.addEventListener('submit', (event)=>{
+        if(!form.checkValidity()){ event.preventDefault(); event.stopPropagation(); }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  </script>
+</body>
+</html>

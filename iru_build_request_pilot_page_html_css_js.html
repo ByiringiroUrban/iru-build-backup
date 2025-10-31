@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IRU Build — Request Pilot</title>
+  <meta name="description" content="Request a pilot of IRU Build. Share your organization, site details, goals, modules, and timeline. Get an instant estimate and submit for a tailored proposal." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --iru-primary:#1b5e20;      /* deep green */
+      --iru-primary-600:#2e7d32;   /* accent */
+      --iru-accent:#00bfa5;        /* teal */
+      --iru-dark:#0b1320;
+      --iru-muted:#6c757d;
+      --radius-xl:1.4rem;
+      --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+    }
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; scroll-behavior:smooth;}
+    .btn-iru{background:var(--iru-primary);border-color:var(--iru-primary)}
+    .btn-iru:hover{background:var(--iru-primary-600);border-color:var(--iru-primary-600)}
+    .text-gradient{background:linear-gradient(90deg,var(--iru-primary),var(--iru-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .section{padding:80px 0}
+    .badge-soft{background:#e9f7ef;color:var(--iru-primary)}
+    .rounded-xl{border-radius:var(--radius-xl)}
+    .shadow-xl{box-shadow:var(--shadow-lg)}
+    .hero{
+      background: radial-gradient(1200px 460px at -10% -30%, rgba(27,94,32,.18), transparent),
+                  radial-gradient(1200px 500px at 120% -30%, rgba(0,191,165,.14), transparent),
+                  linear-gradient(180deg, #ffffff 0%, #f7faf9 100%);
+    }
+    .pill{background:#fff;border:1px solid #e6ece9;border-radius:999px;padding:.45rem .85rem;display:inline-flex;gap:.5rem;align-items:center}
+    .step{display:none}
+    .step.active{display:block}
+    .progress{height:8px}
+    .summary{position:sticky; top:88px}
+    .summary-card{border:1px solid #e6ece9}
+    .quote{border:1px dashed #cfe3d2}
+    .footer a{color:#b7c2bc;text-decoration:none}
+    .footer a:hover{color:#fff}
+    .drop{border:2px dashed #cfe3d2;border-radius:1rem; padding:18px; text-align:center}
+    .drop.drag{background:#f6fbf8}
+    .mapbox{height:220px;border:1px solid #e6ece9;border-radius:1rem;background:repeating-linear-gradient(45deg,#f3f7f5,#f3f7f5 10px,#eef5f1 10px,#eef5f1 20px)}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="./index.html"><span class="text-gradient">IRU Build</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Request Pilot</a></li>
+          <li class="nav-item"><a class="nav-link" href="#steps">Steps</a></li>
+          <li class="nav-item"><a class="nav-link" href="#review">Review</a></li>
+          <li class="nav-item"><a class="nav-link" href="#submit">Submit</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="#help" class="btn btn-outline-success">Help</a>
+          <a href="mailto:build@irubusinessgroup.com?subject=IRU%20Build%20Pilot%20Inquiry" class="btn btn-iru">Email Sales</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero section pb-3">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft rounded-pill">Get started</span>
+          <h1 class="display-5 fw-bolder mt-2">Start an <span class="text-gradient">IRU Build</span> pilot</h1>
+          <p class="lead text-muted">Tell us about your organization, sites and goals. We’ll configure a focused pilot, align timelines, and estimate costs—then ship value fast.</p>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="pill">Modular rollout</span>
+            <span class="pill">Fast onboarding</span>
+            <span class="pill">Privacy built‑in</span>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-xl bg-white shadow-xl">
+            <div class="d-flex justify-content-between align-items-center mb-2"><strong>Progress</strong><span class="small text-muted" id="pct">0%</span></div>
+            <div class="progress"><div id="bar" class="progress-bar bg-success" style="width:0%"></div></div>
+            <div class="small text-muted mt-2">Complete all steps and submit for a tailored proposal.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FORM + SUMMARY -->
+  <section id="steps" class="section pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Left: Wizard -->
+        <div class="col-lg-8">
+          <form id="pilotForm" class="rounded-xl p-4 bg-white border">
+            <!-- Step 1: Org -->
+            <div class="step active" data-step="1">
+              <h5>1) Organization</h5>
+              <div class="row g-3 mt-1">
+                <div class="col-md-6"><label class="form-label">Organization</label><input class="form-control" id="org" required></div>
+                <div class="col-md-6"><label class="form-label">Industry</label><select class="form-select" id="industry" required>
+                  <option value="" disabled selected>Choose…</option>
+                  <option>Developer / Contractor</option>
+                  <option>Property / Facility Manager</option>
+                  <option>Estate / HOA</option>
+                  <option>City / Campus</option>
+                </select></div>
+                <div class="col-md-6"><label class="form-label">Contact name</label><input class="form-control" id="name" required></div>
+                <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" id="email" required></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Sites -->
+            <div class="step" data-step="2">
+              <h5>2) Site details</h5>
+              <div class="row g-3 mt-1">
+                <div class="col-md-4"><label class="form-label"># Sites</label><input type="number" min="1" class="form-control" id="sites" value="1" required></div>
+                <div class="col-md-4"><label class="form-label">Units/site</label><input type="number" min="1" class="form-control" id="units" value="200" required></div>
+                <div class="col-md-4"><label class="form-label">Country/City</label><input class="form-control" id="city" placeholder="e.g., Kigali, Rwanda" required></div>
+                <div class="col-12">
+                  <label class="form-label">Site map or notes (optional)</label>
+                  <div id="drop" class="drop">Drag & drop files here or click to browse<input type="file" id="files" multiple hidden></div>
+                  <div class="small text-muted">Accepted: PDF, images, CSV (max 10MB each, demo only).</div>
+                </div>
+                <div class="col-12">
+                  <div class="mapbox d-flex align-items-center justify-content-center text-muted small rounded-xl">Map preview placeholder</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Goals & Modules -->
+            <div class="step" data-step="3">
+              <h5>3) Goals & modules</h5>
+              <div class="row g-3 mt-1">
+                <div class="col-md-6"><label class="form-label">Primary goal</label><select class="form-select" id="goal" required>
+                  <option value="" disabled selected>Choose…</option>
+                  <option>Cut downtime</option>
+                  <option>Reduce energy bills</option>
+                  <option>Accelerate project delivery</option>
+                  <option>Improve tenant experience</option>
+                  <option>Citywide visibility</option>
+                </select></div>
+                <div class="col-md-6"><label class="form-label">Expected timeline</label><select class="form-select" id="timeline" required>
+                  <option value="" disabled selected>Choose…</option>
+                  <option>4–6 weeks</option>
+                  <option>6–8 weeks</option>
+                  <option>8–12 weeks</option>
+                </select></div>
+                <div class="col-12"><label class="form-label">Modules to include</label>
+                  <div class="row g-2">
+                    <div class="col-sm-6"><div class="form-check"><input class="form-check-input mod" type="checkbox" id="m1" data-key="construct" checked><label class="form-check-label" for="m1">Construct AI (planning co‑pilot)</label></div></div>
+                    <div class="col-sm-6"><div class="form-check"><input class="form-check-input mod" type="checkbox" id="m2" data-key="operate" checked><label class="form-check-label" for="m2">Operate AI (PMS + maintenance)</label></div></div>
+                    <div class="col-sm-6"><div class="form-check"><input class="form-check-input mod" type="checkbox" id="m3" data-key="home"><label class="form-check-label" for="m3">Green Home AI (energy + comfort)</label></div></div>
+                    <div class="col-sm-6"><div class="form-check"><input class="form-check-input mod" type="checkbox" id="m4" data-key="city"><label class="form-check-label" for="m4">City DataHub (digital twin)</label></div></div>
+                  </div>
+                </div>
+                <div class="col-md-6"><label class="form-label">IoT devices/site (estimate)</label><input type="number" min="0" class="form-control" id="devices" value="20"></div>
+                <div class="col-md-6"><label class="form-label">Admin seats/site (estimate)</label><input type="number" min="1" class="form-control" id="seats" value="5"></div>
+                <div class="col-12"><label class="form-label">Notes</label><textarea class="form-control" id="notes" rows="3" placeholder="Assets, metering, constraints, success criteria…"></textarea></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Review & Agreements -->
+            <div class="step" data-step="4">
+              <h5>4) Review & agreements</h5>
+              <div class="row g-3 mt-1">
+                <div class="col-12">
+                  <div class="p-3 rounded-xl bg-light quote" id="reviewBox">Fill previous steps to view your summary.</div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="consent" required><label for="consent" class="form-check-label">I consent to be contacted and agree to the privacy notice.</label></div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check"><input class="form-check-input" type="checkbox" id="nda"><label for="nda" class="form-check-label">Request an NDA before deep‑dive</label></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Optional: upload NDA or procurement form (PDF)</label>
+                  <input type="file" class="form-control" id="ndaFile" accept="application/pdf">
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <hr>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary" id="prev" type="button">← Back</button>
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary" id="save" type="button">Save draft</button>
+                <button class="btn btn-iru" id="next" type="button">Next →</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Submit section -->
+          <div id="submit" class="mt-4 d-none">
+            <div class="p-4 rounded-xl bg-white border">
+              <h5 class="mb-2">Submit your pilot request</h5>
+              <p class="text-muted small">We’ll review your details and reply with a tailored proposal and timeline.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <button id="btnPrint" class="btn btn-outline-secondary">Print/PDF</button>
+                <button id="btnSubmit" class="btn btn-iru">Send Request</button>
+              </div>
+              <div id="submitMsg" class="alert alert-success rounded-4 mt-3 d-none">Thank you! Your pilot request has been recorded. We’ll reach out shortly.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Summary & Estimate -->
+        <div class="col-lg-4">
+          <div class="summary">
+            <div class="summary-card rounded-xl p-4 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-1"><strong>Instant estimate</strong><span class="small text-muted">RWF</span></div>
+              <div class="h3" id="estTotal">Rwf 0</div>
+              <div class="small text-muted">Per month (illustrative). Exact quote on review.</div>
+              <hr>
+              <div class="small" id="estBreakdown">Add details to see your breakdown.</div>
+              <hr>
+              <div class="d-flex justify-content-between small text-muted"><span>Billing</span>
+                <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="yearly"><label class="form-check-label ms-2" for="yearly">Yearly (−15%)</label></div>
+              </div>
+            </div>
+            <div class="rounded-xl p-3 bg-light mt-3 small">
+              <strong>What’s next</strong>
+              <ol class="mb-0">
+                <li>We validate scope & data access</li>
+                <li>Sign (optional) NDA & pilot order</li>
+                <li>Configure roles, devices, dashboards</li>
+                <li>Go‑live & measure outcomes</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP / FAQ -->
+  <section id="help" class="section bg-light border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge badge-soft rounded-pill">Help</span>
+        <h2 class="fw-bold mt-2">Pilot FAQs</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="accordion" id="faqLeft">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">What does a typical pilot include?</button></h2>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqLeft"><div class="accordion-body">A 6–8 week engagement with one or more modules (Operate AI, Construct AI, etc.), onboarding for a limited set of users, and success metrics defined at kickoff.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">Can we run this on private cloud?</button></h2>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqLeft"><div class="accordion-body">Yes—Enterprise adds VPC, SSO, custom SLAs and data‑residency options.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="accordion" id="faqRight">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">What data do you need?</button></h2>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">For Operate AI: asset lists, ticket history, meter sources. For Construct AI: drawings/BIM/BoQ. For Green Home AI: device types. We’ll guide you.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">How soon can we start?</button></h2>
+              <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqRight"><div class="accordion-body">We can usually start within 2 weeks of scope confirmation, faster for single‑site pilots.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer bg-black text-white-50 py-4">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <div>© <span id="year"></span> IRU Build — Request Pilot</div>
+      <a href="#top" class="link-light">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ---------- Utilities ----------
+    const fmt = (n) => 'Rwf ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => document.querySelectorAll(q);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Pricing constants (align with Pricing page) ----------
+    const PLAN = { starter: 300000, growth: 900000 };
+    const ADDON = { device: 6500, seat: 18000 };
+
+    // ---------- Wizard State ----------
+    let step = 1; const maxStep = 4; let savedFiles = [];
+
+    function setStep(n){
+      step = Math.max(1, Math.min(maxStep, n));
+      $$('.step').forEach(s=> s.classList.toggle('active', +s.dataset.step === step));
+      $('#prev').disabled = step === 1;
+      $('#next').textContent = step === maxStep ? 'Review →' : 'Next →';
+      updateProgress();
+      if(step === maxStep) buildReview();
+    }
+
+    function updateProgress(){
+      const pct = Math.round((step-1)/(maxStep)*100);
+      $('#bar').style.width = pct + '%';
+      $('#pct').textContent = pct + '%';
+    }
+
+    $('#prev').addEventListener('click', ()=> setStep(step-1));
+    $('#next').addEventListener('click', ()=> {
+      if(!validateStep(step)) return;
+      if(step < maxStep) setStep(step+1); else { $('#submit').classList.remove('d-none'); window.scrollTo({top: $('#review').offsetTop || document.body.scrollHeight, behavior:'smooth'}); }
+    });
+
+    // ---------- Validation ----------
+    function validateStep(s){
+      if(s===1){ return ['org','industry','name','email'].every(id=> validateField($('#'+id))); }
+      if(s===2){ return ['sites','units','city'].every(id=> validateField($('#'+id))); }
+      if(s===3){ return ['goal','timeline'].every(id=> validateField($('#'+id))); }
+      if(s===4){ return validateField($('#consent')); }
+      return true;
+    }
+    function validateField(el){
+      if(!el) return true;
+      const ok = el.type==='checkbox' ? el.checked : !!el.value;
+      el.classList.toggle('is-invalid', !ok);
+      return ok;
+    }
+
+    // ---------- Instant Estimate ----------
+    function currentPlan(){
+      const mods = [...$$('.mod:checked')].map(x=>x.dataset.key);
+      // Plan heuristic: if Operate or Home or City selected → Growth; else Starter
+      const basePlan = mods.includes('operate') || mods.includes('home') || mods.includes('city') ? 'growth' : 'starter';
+      const yearly = $('#yearly').checked;
+      const sites = +($('#sites').value||0); const units = +($('#units').value||0);
+      const devices = +($('#devices').value||0); const seats = +($('#seats').value||0);
+      const perSite = PLAN[basePlan] * (yearly ? 0.85 : 1) + devices*ADDON.device + seats*ADDON.seat;
+      const total = perSite * Math.max(1, sites);
+      const breakdown = `Base plan: <strong>${basePlan[0].toUpperCase()+basePlan.slice(1)}</strong> · ${sites || 0} site(s)<br>Devices/site: ${devices} · Seats/site: ${seats}`;
+      return { basePlan, yearly, sites, units, devices, seats, perSite, total, breakdown };
+    }
+
+    function refreshEstimate(){
+      const p = currentPlan();
+      $('#estTotal').innerHTML = fmt(p.total);
+      $('#estBreakdown').innerHTML = p.breakdown;
+    }
+
+    ['yearly','sites','units','devices','seats'].forEach(id=> $('#'+id).addEventListener('input', refreshEstimate));
+    $$('.mod').forEach(m=> m.addEventListener('change', refreshEstimate));
+    refreshEstimate();
+
+    // ---------- Review builder ----------
+    function buildReview(){
+      const p = currentPlan();
+      const lines = [
+        `<strong>Organization:</strong> ${$('#org').value} (${$('#industry').value})`,
+        `<strong>Contact:</strong> ${$('#name').value} · ${$('#email').value}`,
+        `<strong>Location:</strong> ${$('#city').value}`,
+        `<strong>Sites/Units:</strong> ${$('#sites').value} site(s), ${$('#units').value} units/site`,
+        `<strong>Modules:</strong> ${[...$$('.mod')].filter(x=>x.checked).map(x=>x.nextElementSibling.textContent).join(', ') || '—'}`,
+        `<strong>Goal & Timeline:</strong> ${$('#goal').value || '—'} · ${$('#timeline').value || '—'}`,
+        `<strong>Notes:</strong> ${($('#notes').value||'—').replace(/</g,'&lt;')}`,
+        `<strong>Estimate:</strong> ${fmt(p.total)} ${p.yearly?'(yearly −15%)':''} — ${fmt(p.perSite)} per site`
+      ];
+      $('#reviewBox').innerHTML = '<ul class="mb-0 small"><li>'+lines.join('</li><li>')+'</li></ul>';
+    }
+
+    // ---------- Save & Load draft ----------
+    $('#save').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(document.getElementById('pilotForm')).entries());
+      // Add switches & checkboxes manually
+      data.yearly = $('#yearly').checked;
+      data.modules = [...$$('.mod')].filter(x=>x.checked).map(x=>x.dataset.key);
+      localStorage.setItem('iru_build_pilot_draft', JSON.stringify(data));
+      alert('Draft saved in your browser.');
+    });
+
+    (function loadDraft(){
+      try{
+        const data = JSON.parse(localStorage.getItem('iru_build_pilot_draft')||'null');
+        if(!data) return;
+        for(const [k,v] of Object.entries(data)){
+          const el = $('#'+k); if(!el) continue;
+          if(el.type==='checkbox') el.checked = !!v; else el.value = v;
+        }
+        // Restore modules
+        if(Array.isArray(data.modules)){
+          data.modules.forEach(key=>{ const m = [...$$('.mod')].find(x=>x.dataset.key===key); if(m) m.checked = true; });
+        }
+        refreshEstimate();
+      }catch{}
+    })();
+
+    // ---------- File drop ----------
+    const drop = $('#drop');
+    drop.addEventListener('click', ()=> $('#files').click());
+    drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('drag'); });
+    drop.addEventListener('dragleave', ()=> drop.classList.remove('drag'));
+    drop.addEventListener('drop', e=>{ e.preventDefault(); drop.classList.remove('drag'); handleFiles(e.dataTransfer.files); });
+    $('#files').addEventListener('change', e=> handleFiles(e.target.files));
+
+    function handleFiles(list){
+      savedFiles = Array.from(list).slice(0,5); // demo cap
+      drop.innerHTML = savedFiles.length ? savedFiles.map(f=> `<span class='badge bg-success-subtle text-success me-1 mb-1'>${f.name}</span>`).join(' ') : 'Drag & drop files here or click to browse<input type="file" id="files" multiple hidden>';
+    }
+
+    // ---------- Submit ----------
+    $('#btnPrint').addEventListener('click', ()=> window.print());
+    $('#btnSubmit').addEventListener('click', ()=>{
+      if(!validateStep(4)){ alert('Please accept the consent checkbox.'); return; }
+      const payload = {
+        org: $('#org').value,
+        industry: $('#industry').value,
+        name: $('#name').value,
+        email: $('#email').value,
+        city: $('#city').value,
+        sites: +$('#sites').value,
+        units: +$('#units').value,
+        modules: [...$$('.mod')].filter(x=>x.checked).map(x=>x.dataset.key),
+        devices: +$('#devices').value,
+        seats: +$('#seats').value,
+        goal: $('#goal').value,
+        timeline: $('#timeline').value,
+        notes: $('#notes').value,
+        estimate: currentPlan(),
+        wantNDA: $('#nda').checked,
+      };
+      // Demo: store locally and show success
+      localStorage.setItem('iru_build_pilot_submit', JSON.stringify(payload));
+      $('#submitMsg').classList.remove('d-none');
+      window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+    });
+
+    // init
+    setStep(1);
+  </script>
+</body>
+</html>
